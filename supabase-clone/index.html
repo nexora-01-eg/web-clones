@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supabase — Dashboard Clone 85k⭐</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>body{font-family:Inter,sans-serif} .mono{font-family:JetBrains Mono,monospace}</style>
+</head>
+<body class="bg-[#0A0A0A] text-white antialiased">
+<div class="flex min-h-screen">
+  <aside class="w-[200px] hidden lg:flex flex-col bg-[#111111] border-r border-white/10">
+    <div class="px-3 py-3 flex items-center gap-2 font-black"><span class="w-7 h-7 rounded bg-[#3ECF8E] text-black grid place-items-center">⬢</span> supabase <span class="text-xs bg-white text-black px-1.5 py-0.5 rounded font-mono">85k ⭐</span></div>
+    <div class="px-2 space-y-4 flex-1 overflow-auto">
+      <div class="space-y-1 text-sm">
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded bg-white text-black font-semibold"><i data-lucide="table" class="w-4 h-4"></i> Table Editor</a>
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-white/5"><i data-lucide="shield" class="w-4 h-4"></i> Auth</a>
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-white/5"><i data-lucide="database" class="w-4 h-4"></i> Storage</a>
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-white/5"><i data-lucide="radio" class="w-4 h-4"></i> Realtime</a>
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-white/5"><i data-lucide="code-2" class="w-4 h-4"></i> SQL Editor</a>
+      </div>
+      <div class="rounded-xl bg-[#3ECF8E] text-black p-3">
+        <div class="text-xs font-bold">Supabase is open source</div>
+        <div class="text-xs opacity-80">Firebase alternative — Postgres + Auth + Storage</div>
+      </div>
+    </div>
+  </aside>
+  <main class="flex-1 flex flex-col min-w-0">
+    <div class="h-10 flex items-center px-3 border-b border-white/10 gap-2 bg-[#0A0A0A]">
+      <span class="text-sm font-mono text-zinc-400">nexora • Table Editor</span>
+      <span class="ml-auto flex items-center gap-1.5 text-xs px-2 py-1 rounded-full bg-[#3ECF8E] text-black font-bold"><span class="w-2 h-2 bg-black rounded-full animate-pulse"></span> Connected</span>
+      <button class="px-3 py-1 rounded-full bg-white text-black text-xs font-bold">Run query</button>
+    </div>
+    <div class="flex items-center gap-2 px-3 py-2 border-b border-white/10 text-xs">
+      <span class="px-2 py-1 rounded-full bg-white text-black font-mono">public</span>
+      <span class="px-2 py-1 rounded-full bg-white/10 border border-white/10">users</span>
+      <span class="px-2 py-1 rounded-full bg-white/10 border border-white/10">projects</span>
+      <span class="px-2 py-1 rounded-full bg-[#3ECF8E] text-black">issues</span>
+      <span class="ml-auto text-zinc-500">12 rows • 4 cols</span>
+      <button onclick="addRow()" class="px-2.5 py-1 rounded-full bg-white text-black font-bold">+ New row</button>
+    </div>
+    <div class="flex-1 overflow-auto">
+      <table class="w-full text-sm">
+        <thead class="sticky top-0 bg-[#111111] border-b border-white/10 text-xs text-zinc-400 mono">
+          <tr><th class="text-left px-3 py-2 font-normal">id</th><th class="text-left px-3 py-2 font-normal">title</th><th class="text-left px-3 py-2 font-normal">status</th><th class="text-left px-3 py-2 font-normal">assignee</th><th class="px-3 py-2"></th></tr>
+        </thead>
+        <tbody id="tbody" class="divide-y divide-white/5 mono text-xs"></tbody>
+      </table>
+    </div>
+    <div class="h-40 border-t border-white/10 bg-[#111111] p-3">
+      <div class="text-xs font-bold tracking-widest text-zinc-500">SQL EDITOR</div>
+      <pre class="mt-2 text-xs bg-black border border-white/10 rounded-xl p-3 overflow-auto"><span class="text-zinc-500">-- Realtime query</span>
+<span class="text-[#3ECF8E]">select</span> * <span class="text-[#3ECF8E]">from</span> issues <span class="text-[#3ECF8E]">where</span> status = <span class="text-amber-400">'progress'</span> <span class="text-[#3ECF8E]">order by</span> priority <span class="text-[#3ECF8E]">desc</span>;</pre>
+      <div class="mt-2 flex gap-2 text-xs"><span class="px-2 py-1 rounded-full bg-white text-black">Run (⌘↵)</span><span class="text-zinc-500">42ms • 6 rows returned</span></div>
+    </div>
+  </main>
+</div>
+<script>
+lucide.createIcons();
+let rows=[
+  {id:'orb_101', title:'Faster app launch', status:'progress', assignee:'omar'},
+  {id:'orb_102', title:'Kanban DnD', status:'progress', assignee:'layla'},
+  {id:'orb_103', title:'Command palette', status:'todo', assignee:'sara'},
+  {id:'orb_104', title:'Realtime cursors', status:'backlog', assignee:'khaled'},
+  {id:'orb_105', title:'Burndown chart', status:'progress', assignee:'nour'},
+  {id:'orb_106', title:'Detail slide-over', status:'todo', assignee:'adam'},
+];
+function render(){
+  const tb=document.getElementById('tbody'); tb.innerHTML='';
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr'); tr.className='hover:bg-white/5';
+    tr.innerHTML=`<td class="px-3 py-2 text-zinc-500">${r.id}</td>
+      <td class="px-3 py-2"><input value="${r.title}" onchange="rows[${i}].title=this.value; save()" class="bg-transparent outline-none w-full"></td>
+      <td class="px-3 py-2"><select onchange="rows[${i}].status=this.value; render(); save()" class="bg-[#0A0A0A] border border-white/10 rounded px-1 py-1">
+        <option ${r.status==='backlog'?'selected':''}>backlog</option><option ${r.status==='todo'?'selected':''}>todo</option><option ${r.status==='progress'?'selected':''}>progress</option><option ${r.status==='done'?'selected':''}>done</option>
+      </select></td>
+      <td class="px-3 py-2">${r.assignee}</td>
+      <td class="px-3 py-2 text-right"><button onclick="rows.splice(${i},1); render(); save()" class="px-2 py-1 rounded bg-white/10 hover:bg-red-500 hover:text-white">✕</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+function addRow(){ rows.unshift({id:'orb_'+Date.now().toString().slice(-4), title:'New issue', status:'todo', assignee:'you'}); render(); save(); }
+function save(){ localStorage.setItem('supa-rows', JSON.stringify(rows)); }
+function load(){ try{ const d=JSON.parse(localStorage.getItem('supa-rows')); if(d) rows=d; }catch(e){} }
+load(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion Clone — Block Editor 10/10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>body{font-family:Inter,sans-serif} .notion{font-family:Inter,sans-serif} .block:hover .handle{opacity:1} .slash{backdrop-filter:blur(12px)}</style>
+</head>
+<body class="bg-white text-[#111] antialiased">
+<div class="flex h-screen">
+  <aside class="w-[240px] hidden lg:flex flex-col bg-[#F7F7F5] border-r border-zinc-200">
+    <div class="p-3 flex items-center gap-2 font-bold"><span class="w-6 h-6 rounded bg-black text-white grid place-items-center text-xs">N</span> Nexora <span class="ml-auto text-xs bg-white border border-zinc-200 px-1.5 py-0.5 rounded">⌘K</span></div>
+    <div class="px-2 space-y-3 flex-1 overflow-auto">
+      <div class="space-y-1 text-sm">
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded bg-white border border-zinc-200 font-medium"><i data-lucide="search" class="w-4 h-4"></i> Search</a>
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white"><i data-lucide="inbox" class="w-4 h-4"></i> Inbox <span class="ml-auto text-xs bg-red-500 text-white px-1.5 py-0.5 rounded-full">3</span></a>
+        <a class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white"><i data-lucide="settings" class="w-4 h-4"></i> Settings</a>
+      </div>
+      <div>
+        <div class="text-[11px] tracking-widest font-bold text-zinc-500 px-2">PRIVATE</div>
+        <div class="mt-1 space-y-0.5 text-sm">
+          <a class="flex items-center gap-2 px-2 py-1 rounded bg-[#E9E9E7]"><span>📄</span> Product Roadmap 2026</a>
+          <a class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white"><span>📋</span> Sprint Board</a>
+          <a class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white"><span>✍️</span> Meeting Notes</a>
+          <a class="flex items-center gap-2 px-2 py-1 rounded hover:bg-white"><span>📚</span> Docs</a>
+        </div>
+      </div>
+      <div class="rounded-xl bg-white border border-zinc-200 p-3">
+        <div class="text-xs font-bold">Notion AI</div>
+        <div class="text-xs text-zinc-500">Ask anything — we cloned it.</div>
+      </div>
+    </div>
+  </aside>
+  <main class="flex-1 overflow-auto">
+    <div class="h-10 flex items-center px-4 border-b border-zinc-200 gap-2 sticky top-0 bg-white/80 backdrop-blur z-10">
+      <span class="text-sm">📄 Product Roadmap 2026</span>
+      <span class="text-xs text-zinc-500">Edited 2m ago by You</span>
+      <button class="ml-auto px-3 py-1 rounded-full bg-black text-white text-xs font-bold">Share</button>
+      <button class="px-3 py-1 rounded-full border border-zinc-200 text-xs bg-white">Export</button>
+    </div>
+    <div class="max-w-[720px] mx-auto px-6 md:px-8 py-8 notion">
+      <div class="text-[11px] tracking-widest font-bold text-zinc-400">NEXORA • ROADMAP</div>
+      <h1 class="text-[36px] font-black tracking-tight leading-none mt-2">Product Roadmap 2026</h1>
+      <p class="text-zinc-500 mt-2">Type <span class="px-1.5 py-0.5 rounded bg-zinc-900 text-white font-mono text-xs">/</span> for commands — headings, todo, code, quote, divider… like real Notion.</p>
+
+      <div id="blocks" class="mt-6 space-y-1">
+        <!-- blocks injected -->
+      </div>
+
+      <div class="mt-6 flex gap-2">
+        <button onclick="addBlock('text')" class="px-3 py-1.5 rounded-full bg-white border border-zinc-200 text-xs">+ Text</button>
+        <button onclick="addBlock('todo')" class="px-3 py-1.5 rounded-full bg-white border border-zinc-200 text-xs">☐ Todo</button>
+        <button onclick="addBlock('h2')" class="px-3 py-1.5 rounded-full bg-white border border-zinc-200 text-xs">H2 Heading</button>
+        <button onclick="addBlock('quote')" class="px-3 py-1.5 rounded-full bg-white border border-zinc-200 text-xs">“ Quote</button>
+        <button onclick="addBlock('code')" class="px-3 py-1.5 rounded-full bg-white border border-zinc-200 text-xs">{ } Code</button>
+      </div>
+
+      <div class="mt-8 p-4 rounded-2xl bg-[#F7F7F5] border border-zinc-200">
+        <div class="text-xs font-bold">Slash menu demo</div>
+        <div class="text-xs text-zinc-500">اكتب <b>/</b> داخل أي بلوك وشوف القائمة تظهر — اختر النوع وسيتحول فوراً.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- slash popup -->
+<div id="slash" class="hidden fixed w-[300px] bg-white border border-zinc-200 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,.18)] overflow-hidden z-50">
+  <div class="p-2 text-[11px] font-bold tracking-widest text-zinc-500">BASIC BLOCKS</div>
+  <button data-cmd="text" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex items-center gap-2 text-sm"><span class="w-7 h-7 rounded-lg bg-white border border-zinc-200 grid place-items-center">T</span> Text <span class="ml-auto text-xs text-zinc-400">plain</span></button>
+  <button data-cmd="h1" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex items-center gap-2 text-sm"><span class="w-7 h-7 rounded-lg bg-white border border-zinc-200 grid place-items-center">H1</span> Heading 1</button>
+  <button data-cmd="h2" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex items-center gap-2 text-sm"><span class="w-7 h-7 rounded-lg bg-white border border-zinc-200 grid place-items-center">H2</span> Heading 2</button>
+  <button data-cmd="todo" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex items-center gap-2 text-sm"><span class="w-7 h-7 rounded-lg bg-white border border-zinc-200 grid place-items-center">☐</span> To-do list</button>
+  <button data-cmd="quote" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex items-center gap-2 text-sm"><span class="w-7 h-7 rounded-lg bg-white border border-zinc-200 grid place-items-center">“</span> Quote</button>
+  <button data-cmd="code" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex items-center gap-2 text-sm"><span class="w-7 h-7 rounded-lg bg-white border border-zinc-200 grid place-items-center">{ }</span> Code</button>
+  <button data-cmd="divider" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex items-center gap-2 text-sm"><span class="w-7 h-7 rounded-lg bg-white border border-zinc-200 grid place-items-center">—</span> Divider</button>
+</div>
+
+<script>
+lucide.createIcons();
+let blocks=[
+  {id:'b1', type:'h1', text:'Q3 — Launch Orbit OS'},
+  {id:'b2', type:'text', text:'We will ship the 10/10 project OS inspired by Plane and Linear. Focus on craft, speed, and AI workflows.'},
+  {id:'b3', type:'todo', text:'Ship Kanban with drag & drop', checked:true},
+  {id:'b4', type:'todo', text:'Add Notion-like docs with slash commands', checked:false},
+  {id:'b5', type:'quote', text:'Craft is the difference between good and unforgettable.'},
+  {id:'b6', type:'code', text:'npm run build // ship it 🚀'},
+  {id:'b7', type:'divider', text:''},
+  {id:'b8', type:'h2', text:'Timeline'},
+  {id:'b9', type:'text', text:'Sep: Private beta • Oct: Public launch • Nov: AI triage'},
+];
+let activeId=null;
+const container=document.getElementById('blocks');
+const slash=document.getElementById('slash');
+
+function render(){
+  container.innerHTML='';
+  blocks.forEach(b=>{
+    const div=document.createElement('div');
+    div.className='block group flex gap-2 items-start py-1';
+    div.dataset.id=b.id;
+    let inner='';
+    if(b.type==='h1') inner=`<div contenteditable="true" data-id="${b.id}" class="flex-1 text-[24px] font-bold leading-tight outline-none" oninput="updateText('${b.id}', this.innerText)" onkeydown="onKey(event,'${b.id}')">${b.text}</div>`;
+    else if(b.type==='h2') inner=`<div contenteditable="true" data-id="${b.id}" class="flex-1 text-[18px] font-bold outline-none" oninput="updateText('${b.id}', this.innerText)" onkeydown="onKey(event,'${b.id}')">${b.text}</div>`;
+    else if(b.type==='text') inner=`<div contenteditable="true" data-id="${b.id}" class="flex-1 text-[15px] leading-relaxed outline-none min-h-[24px]" oninput="handleSlash(this,'${b.id}'); updateText('${b.id}', this.innerText)" onkeydown="onKey(event,'${b.id}')">${b.text}</div>`;
+    else if(b.type==='todo') inner=`<label class="flex gap-2 flex-1"><input type="checkbox" ${b.checked?'checked':''} onchange="toggleTodo('${b.id}')" class="mt-1"><span contenteditable="true" data-id="${b.id}" class="flex-1 outline-none ${b.checked?'line-through text-zinc-400':''}" oninput="updateText('${b.id}', this.innerText)" onkeydown="onKey(event,'${b.id}')">${b.text}</span></label>`;
+    else if(b.type==='quote') inner=`<div contenteditable="true" data-id="${b.id}" class="flex-1 border-l-2 border-zinc-900 pl-3 italic outline-none" oninput="updateText('${b.id}', this.innerText)" onkeydown="onKey(event,'${b.id}')">${b.text}</div>`;
+    else if(b.type==='code') inner=`<div contenteditable="true" data-id="${b.id}" class="flex-1 font-mono text-sm bg-[#F7F7F5] border border-zinc-200 rounded-xl px-3 py-2 outline-none" oninput="updateText('${b.id}', this.innerText)" onkeydown="onKey(event,'${b.id}')">${b.text}</div>`;
+    else if(b.type==='divider') inner=`<div class="flex-1"><hr class="border-zinc-200 my-2"></div>`;
+    div.innerHTML=`<button class="handle opacity-0 w-6 h-6 rounded grid place-items-center hover:bg-zinc-100 text-zinc-400 mt-0.5" onclick="removeBlock('${b.id}')"><i data-lucide="grip" class="w-3 h-3"></i></button><div class="flex-1">${inner}</div><button class="opacity-0 group-hover:opacity-100 w-6 h-6 grid place-items-center hover:bg-zinc-100 rounded" onclick="removeBlock('${b.id}')"><i data-lucide="x" class="w-3 h-3"></i></button>`;
+    container.appendChild(div);
+  });
+  lucide.createIcons();
+}
+function updateText(id, t){ const b=blocks.find(x=>x.id===id); if(b) b.text=t; save(); }
+function toggleTodo(id){ const b=blocks.find(x=>x.id===id); if(b) b.checked=!b.checked; render(); save(); }
+function removeBlock(id){ blocks=blocks.filter(b=>b.id!==id); render(); save(); }
+function addBlock(type){ const id='b'+Date.now(); const text= type==='h1'?'New heading': type==='h2'?'Heading 2': type==='todo'?'New todo': type==='quote'?'Quote': type==='code'?'// code': type==='divider'?'':'New text'; blocks.push({id, type, text, checked:false}); render(); save(); setTimeout(()=>{ const el=document.querySelector(`[data-id="${id}"]`); if(el) el.focus(); },50); }
+function onKey(e,id){
+  if(e.key==='/' && e.target.innerText==='' ){ showSlash(e.target, id); }
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); const idx=blocks.findIndex(b=>b.id===id); const nid='b'+Date.now(); blocks.splice(idx+1,0,{id:nid, type:'text', text:''}); render(); setTimeout(()=>document.querySelector(`[data-id="${nid}"]`)?.focus(),10); }
+  if(e.key==='Backspace' && e.target.innerText==='' && blocks.length>1){ e.preventDefault(); removeBlock(id); }
+}
+function handleSlash(el, id){
+  if(el.innerText.startsWith('/')) showSlash(el, id);
+  else hideSlash();
+}
+function showSlash(el, id){
+  activeId=id;
+  const r=el.getBoundingClientRect();
+  slash.style.left=(r.left)+'px';
+  slash.style.top=(r.bottom+6)+'px';
+  slash.classList.remove('hidden');
+}
+function hideSlash(){ slash.classList.add('hidden'); activeId=null; }
+slash.querySelectorAll('[data-cmd]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const cmd=b.dataset.cmd;
+    const idx=blocks.findIndex(x=>x.id===activeId);
+    if(idx>=0){ blocks[idx].type=cmd; if(blocks[idx].text.startsWith('/')) blocks[idx].text=''; }
+    hideSlash(); render(); save();
+  });
+});
+document.addEventListener('click', e=>{ if(!slash.contains(e.target) && !e.target.isContentEditable) hideSlash(); });
+function save(){ localStorage.setItem('notion-blocks', JSON.stringify(blocks)); }
+function load(){ try{ const d=JSON.parse(localStorage.getItem('notion-blocks')); if(d) blocks=d; }catch(e){} }
+load(); render();
+</script>
+</body>
+</html>

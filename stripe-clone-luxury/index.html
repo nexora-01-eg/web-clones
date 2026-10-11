@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stripe × NEXORA Luxury — Dezinet Level Fintech (10/10)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{--b0:#020202;--b2:#080808;--b5:#151515;--gold:#D6C3A5;--gold-d:#b8a275;--line-g:rgba(214,195,165,.18);--ease:cubic-bezier(.16,1,.3,1)}
+body{font-family:Inter,sans-serif; background:var(--b0); color:#F7F4EF; overflow-x:hidden}
+.syne{font-family:Syne,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.glass{background:rgba(21,21,21,.62); border:1px solid var(--line-g); backdrop-filter:blur(14px)}
+.glass-light{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(12px)}
+.gold-text{background:linear-gradient(135deg,#F7F4EF,#D6C3A5,#b8a275); -webkit-background-clip:text; color:transparent}
+.reveal{opacity:0; transform:translateY(18px)}
+.shine{position:relative; overflow:hidden}
+.shine::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); transform:translateX(-100%) skewX(-12deg); animation:shine 3.5s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%) skewX(-12deg)}}
+.glow{position:absolute; pointer-events:none; border-radius:50%; filter:blur(50px)}
+@media(max-width:768px){ .grid{grid-template-columns:1fr !important} table{font-size:12px} th,td{padding:8px !important} }
+</style>
+</head>
+<body class="antialiased">
+<!-- glow -->
+<div class="fixed inset-0 pointer-events-none">
+  <div class="glow" style="width:900px; height:600px; left:50%; top:-12%; transform:translateX(-50%); background:radial-gradient(ellipse, rgba(59,130,246,.18), transparent 70%)"></div>
+  <div class="glow" style="width:700px; height:700px; right:-10%; top:20%; background:radial-gradient(ellipse, rgba(214,195,165,.10), transparent 70%)"></div>
+</div>
+
+<div class="relative flex min-h-screen">
+  <!-- SIDEBAR LUXURY -->
+  <aside class="w-[240px] hidden lg:flex flex-col sticky top-0 h-screen border-r border-white/5 bg-[#080808]/80 backdrop-blur-xl">
+    <div class="px-5 py-4 flex items-center gap-3 border-b border-white/5">
+      <span class="w-9 h-9 rounded-xl grid place-items-center font-black text-sm" style="background:linear-gradient(135deg,var(--gold),var(--gold-d)); color:#0a0a0a">S</span>
+      <div>
+        <div class="font-black tracking-tighter syne text-[16px] leading-none">stripe</div>
+        <div class="mono text-[10px] tracking-widest text-white/40">× NEXORA LUXURY</div>
+      </div>
+      <span class="ml-auto w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    </div>
+    <div class="px-3 py-4 space-y-5 flex-1 overflow-auto">
+      <div>
+        <div class="mono text-[10px] tracking-[0.18em] text-white/30 font-bold px-2">MAIN</div>
+        <div class="mt-2 space-y-1">
+          <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white text-black text-sm font-bold"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard <span class="ml-auto w-2 h-2 rounded-full bg-emerald-500"></span></a>
+          <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-white/60 hover:text-white hover:bg-white/5 transition"><i data-lucide="credit-card" class="w-4 h-4"></i> Payments <span class="ml-auto text-xs bg-white/10 px-2 py-0.5 rounded-full">12</span></a>
+          <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-white/60 hover:text-white hover:bg-white/5 transition"><i data-lucide="users" class="w-4 h-4"></i> Customers</a>
+          <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-white/60 hover:text-white hover:bg-white/5 transition"><i data-lucide="package" class="w-4 h-4"></i> Products <span class="ml-auto text-[10px] px-2 py-0.5 rounded-full" style="background:var(--gold); color:#0a0a0a; font-weight:800">NEW</span></a>
+          <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-white/60 hover:text-white hover:bg-white/5 transition"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Reports</a>
+        </div>
+      </div>
+      <div class="p-3 rounded-2xl glass shine">
+        <div class="mono text-[10px] tracking-widest text-white/40">DEZINET LEVEL</div>
+        <div class="font-bold text-sm mt-1">Luxury Storefront</div>
+        <div class="text-xs text-white/50 mt-1 leading-relaxed">Fluid Framer Motion animations • High-performance aesthetics • Next.js 16 vibe</div>
+        <div class="mt-3 flex gap-1.5"><span class="flex-1 h-1.5 rounded-full" style="background:var(--gold)"></span><span class="flex-1 h-1.5 rounded-full bg-white/10"></span><span class="flex-1 h-1.5 rounded-full bg-white/10"></span></div>
+      </div>
+      <div class="p-3 rounded-2xl" style="background:linear-gradient(135deg, rgba(214,195,165,.14), rgba(59,130,246,.10)); border:1px solid var(--line-g)">
+        <div class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="crown" class="w-3.5 h-3.5" style="color:var(--gold)"></i> NEXORA Gold</div>
+        <div class="text-xs text-white/60 mt-1">الترقية حولت الـ Dashboard العادي لمنظومة فاخرة single-file.</div>
+        <a href="../nexora-luxury-landing/index.html" class="mt-2 block text-center py-2 rounded-full text-xs font-bold" style="background:var(--gold); color:#0a0a0a">شوف اللاندنج</a>
+      </div>
+    </div>
+    <div class="p-3 border-t border-white/5 flex items-center gap-2.5">
+      <img src="https://i.pravatar.cc/100?img=12" class="w-8 h-8 rounded-full border border-white/10">
+      <div class="text-xs"><div class="font-bold">NEXORA Studio</div><div class="text-white/40 mono">luxury@nexora.studio</div></div>
+      <span class="ml-auto w-7 h-7 rounded-full bg-white/5 border border-white/10 grid place-items-center"><i data-lucide="settings" class="w-3.5 h-3.5"></i></span>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-w-0">
+    <!-- TOP BAR -->
+    <div class="sticky top-0 z-30 backdrop-blur-xl bg-[#020202]/70 border-b border-white/5">
+      <div class="px-4 md:px-6 h-[56px] flex items-center gap-3">
+        <div class="flex items-center gap-2 text-sm"><span class="hidden md:inline text-white/40">Fintech</span><span class="text-white/20">/</span><span class="font-bold">Dashboard Luxury</span><span class="hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-full text-xs font-bold" style="background:var(--gold); color:#0a0a0a"><span class="w-1.5 h-1.5 rounded-full bg-emerald-700 animate-pulse"></span> Live • Dezinet level</span></div>
+        <div class="ml-auto flex items-center gap-2">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs"><i data-lucide="search" class="w-3.5 h-3.5"></i> Search… <span class="mono bg-white text-black px-1.5 py-0.5 rounded text-[10px]">/</span></div>
+          <button id="luxuryToggle" class="px-3 py-1.5 rounded-full bg-white text-black text-xs font-bold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Luxury: ON</button>
+          <a href="../gsap-3d-scroll/index.html" class="hidden md:inline-flex px-3 py-1.5 rounded-full glass text-xs font-bold">3D Scroll →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-4 md:px-6 py-5 space-y-4">
+      <!-- HERO STRIP -->
+      <div class="rounded-[20px] overflow-hidden relative glass reveal" style="padding:18px; background:linear-gradient(135deg, rgba(214,195,165,.10), rgba(59,130,246,.08), rgba(255,255,255,.02))">
+        <div class="absolute inset-0 opacity-40" style="background-image:linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px); background-size:40px 40px"></div>
+        <div class="relative flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="mono text-[11px] tracking-[0.16em] text-white/40">STRIPE × NEXORA • BEFORE → AFTER</div>
+            <h2 class="syne font-black text-[22px] md:text-[26px] tracking-tighter leading-none mt-1">حوّلنا الـ Dashboard العادي <span class="gold-text">لـ Luxury Storefront</span></h2>
+            <p class="text-xs md:text-sm text-white/50 mt-1 max-w-[560px]">نفس بيانات Stripe، بس بهوية Dezinet: أسود عميق #020202 + ذهبي #D6C3A5 + زجاج + حركات Framer Motion-level بـ GSAP فقط.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-white text-black text-xs font-bold">Next.js 16 vibe</span>
+            <span class="px-3 py-1.5 rounded-full glass text-xs">Framer Motion → GSAP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI GRID LUXURY -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl p-4 glass reveal shine">
+          <div class="mono text-[11px] tracking-widest text-white/40">GROSS VOLUME</div>
+          <div class="syne font-black text-[22px] mt-1" data-count="284420">$284,420.50</div>
+          <div class="text-xs mt-1 flex items-center gap-1" style="color:#6ee7b7">↑ 12.4% vs last month</div>
+          <div class="mt-3 h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full" style="width:78%; background:linear-gradient(90deg,var(--gold),#fff)"></div></div>
+          <div class="mt-2 mono text-[10px] text-white/30">Stripe • 1,248 payments</div>
+        </div>
+        <div class="rounded-2xl p-4 reveal" style="background:var(--gold); color:#0a0a0a">
+          <div class="mono text-[11px] tracking-widest opacity-60">SUCCESSFUL PAYMENTS</div>
+          <div class="syne font-black text-[22px] mt-1" data-count="1248">1,248</div>
+          <div class="text-xs mt-1 font-bold" style="color:#0a5a3a">↑ 8.1% • 99.2% success</div>
+          <div class="mt-3 flex gap-1"><span class="flex-1 h-8 rounded bg-black/10"></span><span class="flex-1 h-8 rounded bg-black/15"></span><span class="flex-1 h-8 rounded bg-black/25"></span><span class="flex-1 h-8 rounded bg-black"></span></div>
+        </div>
+        <div class="rounded-2xl p-4 glass reveal">
+          <div class="mono text-[11px] tracking-widest text-white/40">REFUND RATE</div>
+          <div class="syne font-black text-[22px] mt-1">0.42%</div>
+          <div class="text-xs text-white/40 mt-1">↓ 0.08% • excellent</div>
+          <div class="mt-3 h-8 flex items-end gap-1"><span class="flex-1 rounded" style="height:40%; background:var(--gold)"></span><span class="flex-1 rounded" style="height:60%; background:var(--gold)"></span><span class="flex-1 rounded" style="height:30%; background:rgba(214,195,165,.5)"></span><span class="flex-1 rounded bg-white/10" style="height:20%"></span></div>
+        </div>
+        <div class="rounded-2xl p-4 reveal" style="background:linear-gradient(135deg,#0a0a0a, #1a1a1e); border:1px solid var(--line-g)">
+          <div class="mono text-[11px] tracking-widest text-white/40">PAYOUT — NEXT</div>
+          <div class="syne font-black text-[22px] mt-1 gold-text">$42,100.00</div>
+          <div class="text-xs text-white/40 mt-1">Tomorrow • Bank •• 4821 • instant</div>
+          <button class="mt-3 w-full py-2 rounded-full bg-white text-black text-xs font-bold">View payout →</button>
+        </div>
+      </div>
+
+      <!-- CHART + TOP -->
+      <div class="grid lg:grid-cols-[1.7fr_.9fr] gap-4">
+        <div class="rounded-2xl p-4 glass reveal">
+          <div class="flex items-center gap-2"><h3 class="font-bold">Revenue — Luxury curve</h3><span class="text-xs px-2 py-1 rounded-full bg-white text-black mono">Last 7 days</span><span class="ml-auto mono text-xs text-white/40">GSAP count-up + draw</span></div>
+          <div class="mt-3 relative">
+            <canvas id="rev" height="120"></canvas>
+            <div class="absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-bold" style="background:var(--gold); color:#0a0a0a">+18.4%</div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 mono text-[11px] text-white/40">
+            <span class="px-2 py-1 rounded-full bg-white/5 border border-white/5">Mon $12k</span>
+            <span class="px-2 py-1 rounded-full bg-white text-black font-bold">Sun $24k ↑</span>
+            <span class="px-2 py-1 rounded-full bg-white/5 border border-white/5">Avg $18k</span>
+          </div>
+        </div>
+        <div class="rounded-2xl p-4 glass reveal">
+          <h3 class="font-bold">Top customers — Gold tier</h3>
+          <div class="mt-3 space-y-2.5 text-sm">
+            <div class="flex items-center gap-2 p-2 rounded-xl" style="background:linear-gradient(90deg, rgba(214,195,165,.12), transparent); border:1px solid var(--line-g)"><img src="https://i.pravatar.cc/100?img=5" class="w-7 h-7 rounded-full border border-white/10"><span class="flex-1 font-semibold">Layla — $12,400</span><span class="text-xs px-2 py-1 rounded-full" style="background:var(--gold); color:#0a0a0a; font-weight:800">VIP</span></div>
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-white/5 border border-white/5"><img src="https://i.pravatar.cc/100?img=8" class="w-7 h-7 rounded-full"><span class="flex-1">Omar — $9,200</span><span class="text-emerald-400 text-xs">+6%</span></div>
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-white/5 border border-white/5"><img src="https://i.pravatar.cc/100?img=14" class="w-7 h-7 rounded-full"><span class="flex-1">Sara — $7,800</span><span class="text-white/30 text-xs">—</span></div>
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-white/5 border border-white/5"><img src="https://i.pravatar.cc/100?img=33" class="w-7 h-7 rounded-full"><span class="flex-1">Nour — $6,100</span><span class="text-red-400 text-xs">-2%</span></div>
+          </div>
+          <button class="mt-3 w-full py-2.5 rounded-xl text-xs font-bold" style="background:var(--gold); color:#0a0a0a">View all customers — Dezinet grade</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTS LUXURY (Dezinet style) -->
+      <div class="rounded-2xl p-4 glass reveal">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold syne">Featured — Luxury storefront <span class="mono text-xs font-normal text-white/40">Dezinet Ecommerce 2026 vibe</span></h3>
+          <span class="mono text-xs px-2 py-1 rounded-full bg-white text-black">4 products</span>
+        </div>
+        <div class="grid md:grid-cols-4 gap-3 mt-4">
+          <div class="group rounded-2xl overflow-hidden bg-white text-black card-hover">
+            <div class="h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#0a0a0a,#1a1a1e)"><div class="absolute inset-0 grid place-items-center text-white/80"><i data-lucide="watch" class="w-10 h-10"></i></div><span class="absolute top-2 left-2 px-2 py-1 rounded-full text-[11px] font-bold" style="background:var(--gold)">BESTSELLER</span></div>
+            <div class="p-3"><div class="font-bold text-sm">NEXORA Chrono Gold</div><div class="mono text-xs opacity-60">$1,200 • 12 sold</div><div class="mt-2 flex gap-1"><span class="flex-1 h-1.5 rounded-full bg-black"></span><span class="flex-1 h-1.5 rounded-full bg-black/20"></span></div></div>
+          </div>
+          <div class="group rounded-2xl overflow-hidden glass card-hover" style="background:rgba(255,255,255,.04)">
+            <div class="h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#0f1a14,#6ee7b7)"><div class="absolute inset-0 grid place-items-center text-black/70"><i data-lucide="leaf" class="w-10 h-10"></i></div><span class="absolute top-2 left-2 px-2 py-1 rounded-full bg-white text-black text-[11px] font-bold">MATCHA</span></div>
+            <div class="p-3"><div class="font-bold text-sm">Matcha Frost Kit</div><div class="mono text-xs text-white/50">$89 • 89 sold</div></div>
+          </div>
+          <div class="group rounded-2xl overflow-hidden glass card-hover" style="background:rgba(255,255,255,.04)">
+            <div class="h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#1a1020,#a78bfa)"><div class="absolute inset-0 grid place-items-center text-white/80"><i data-lucide="gem" class="w-10 h-10"></i></div><span class="absolute top-2 left-2 px-2 py-1 rounded-full text-[11px] font-bold" style="background:#a78bfa; color:#0a0a0a">NOIR</span></div>
+            <div class="p-3"><div class="font-bold text-sm">Berry Noir Elixir</div><div class="mono text-xs text-white/50">$450 • 24 sold</div></div>
+          </div>
+          <div class="group rounded-2xl overflow-hidden glass card-hover" style="background:rgba(255,255,255,.04)">
+            <div class="h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#1a120a,#fb923c)"><div class="absolute inset-0 grid place-items-center text-white/80"><i data-lucide="flame" class="w-10 h-10"></i></div><span class="absolute top-2 left-2 px-2 py-1 rounded-full text-[11px] font-bold" style="background:#fb923c; color:#0a0a0a">VOLT</span></div>
+            <div class="p-3"><div class="font-bold text-sm">Mocha Volt Pro</div><div class="mono text-xs text-white/50">$2,300 • 8 sold</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE LUXURY -->
+      <div class="rounded-2xl overflow-hidden glass reveal">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-white/5"><h3 class="font-bold">Recent payments — glass rows</h3><span class="text-xs px-2 py-1 rounded-full" style="background:var(--gold); color:#0a0a0a; font-weight:800">12 new • animated</span></div>
+        <div class="overflow-auto">
+          <table class="w-full text-sm">
+            <thead class="mono text-xs text-white/40" style="background:rgba(255,255,255,.04)"><tr><th class="text-right px-4 py-2.5">Customer</th><th class="text-right px-4 py-2.5">Amount</th><th class="text-right px-4 py-2.5">Status</th><th class="text-right px-4 py-2.5">Date</th></tr></thead>
+            <tbody class="divide-y divide-white/5">
+              <tr class="hover:bg-white/5 transition"><td class="px-4 py-3 flex items-center gap-2 justify-end"><img src="https://i.pravatar.cc/100?img=11" class="w-6 h-6 rounded-full border border-white/10"> Ahmed Hassan</td><td class="px-4 py-3 mono text-right">$1,200.00</td><td class="px-4 py-3 text-right"><span class="px-2 py-1 rounded-full text-xs" style="background:rgba(110,231,183,.15); color:#6ee7b7; border:1px solid rgba(110,231,183,.25)">Succeeded</span></td><td class="px-4 py-3 text-white/40 text-right">Sep 6, 2026</td></tr>
+              <tr class="hover:bg-white/5 transition"><td class="px-4 py-3 flex items-center gap-2 justify-end"><img src="https://i.pravatar.cc/100?img=26" class="w-6 h-6 rounded-full border border-white/10"> Mona Ali</td><td class="px-4 py-3 mono text-right">$89.00</td><td class="px-4 py-3 text-right"><span class="px-2 py-1 rounded-full text-xs" style="background:rgba(251,146,60,.12); color:#fb923c; border:1px solid rgba(251,146,60,.2)">Pending</span></td><td class="px-4 py-3 text-white/40 text-right">Sep 6, 2026</td></tr>
+              <tr class="hover:bg-white/5 transition"><td class="px-4 py-3 flex items-center gap-2 justify-end"><img src="https://i.pravatar.cc/100?img=15" class="w-6 h-6 rounded-full border border-white/10"> Karim Said</td><td class="px-4 py-3 mono text-right">$450.50</td><td class="px-4 py-3 text-right"><span class="px-2 py-1 rounded-full text-xs" style="background:rgba(110,231,183,.15); color:#6ee7b7; border:1px solid rgba(110,231,183,.25)">Succeeded</span></td><td class="px-4 py-3 text-white/40 text-right">Sep 5, 2026</td></tr>
+              <tr class="hover:bg-white/5 transition"><td class="px-4 py-3 flex items-center gap-2 justify-end"><img src="https://i.pravatar.cc/100?img=9" class="w-6 h-6 rounded-full border border-white/10"> Sara Nabil</td><td class="px-4 py-3 mono text-right">$2,300.00</td><td class="px-4 py-3 text-right"><span class="px-2 py-1 rounded-full text-xs" style="background:rgba(248,113,113,.12); color:#f87171; border:1px solid rgba(248,113,113,.2)">Failed</span></td><td class="px-4 py-3 text-white/40 text-right">Sep 5, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 justify-center pt-2">
+        <a href="../nexora-luxury-landing/index.html" class="px-5 py-2.5 rounded-full bg-white text-black text-sm font-bold">→ NEXORA Landing</a>
+        <a href="../gsap-3d-scroll/index.html" class="px-5 py-2.5 rounded-full glass text-sm font-bold">→ 3D GSAP Scroll</a>
+        <a href="../linear-clone/index.html" class="px-5 py-2.5 rounded-full glass text-sm font-bold">→ Linear Clone</a>
+      </div>
+      <div class="text-center mono text-[11px] text-white/20">Stripe Luxury • Dezinet level • GSAP 3.12.5 • single-file • glass + gold #D6C3A5 • 2026</div>
+    </div>
+  </main>
+</div>
+
+<script>
+lucide.createIcons();
+const ctx=document.getElementById('rev');
+new Chart(ctx,{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{data:[12,19,13,22,18,26,24], borderColor:'#D6C3A5', backgroundColor:'rgba(214,195,165,.10)', fill:true, tension:.42, pointRadius:0, borderWidth:2.5}]},options:{plugins:{legend:{display:false}}, scales:{y:{display:false}, x:{grid:{display:false, drawBorder:false}, ticks:{color:'rgba(255,255,255,.35)', font:{family:'JetBrains Mono', size:10}}}}, maintainAspectRatio:false}});
+
+// GSAP luxury motion
+gsap.from(".reveal", { y: 22, opacity: 0, duration: 0.7, stagger: 0.07, ease: "power3.out", delay: 0.2 });
+gsap.from(".card-hover", { scale: 0.98, opacity: 0, duration: 0.6, stagger: 0.06, ease: "power3.out", delay: 0.5 });
+// count-up
+document.querySelectorAll("[data-count]").forEach(el=>{
+  const target = parseFloat(el.textContent.replace(/[^0-9.]/g,''));
+  const isMoney = el.textContent.includes("$");
+  let obj={v:0};
+  gsap.to(obj,{v:target, duration:1.4, ease:"power3.out", delay:0.6, onUpdate:()=>{
+    el.textContent = isMoney ? "$"+ obj.v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}) : Math.round(obj.v).toLocaleString();
+  }});
+});
+// luxury toggle (demo)
+let luxury=true;
+document.getElementById('luxuryToggle').addEventListener('click', (e)=>{
+  luxury=!luxury;
+  e.currentTarget.innerHTML = luxury ? '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Luxury: ON' : '<i data-lucide="moon" class="w-3.5 h-3.5"></i> Luxury: OFF';
+  lucide.createIcons();
+  gsap.to("body", { backgroundColor: luxury ? "#020202" : "#F6F9FC", color: luxury ? "#F7F4EF" : "#1A1F36", duration: 0.5, ease:"power3.out" });
+});
+</script>
+</body>
+</html>

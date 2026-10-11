@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKETCH — Excalidraw Clone 85k⭐</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Virgil:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+body{font-family:Inter,sans-serif}
+.canvas{cursor:crosshair}
+.toolbar{backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+.hand{cursor:grab}
+</style>
+</head>
+<body class="bg-[#F5F3EF] text-zinc-900 antialiased overflow-hidden">
+<div class="h-[52px] bg-white border-b border-zinc-200 flex items-center px-3 gap-2">
+  <div class="flex items-center gap-2">
+    <div class="w-8 h-8 rounded-xl bg-violet-600 text-white grid place-items-center font-black">◊</div>
+    <div class="font-bold tracking-tight">SKETCH</div>
+    <span class="text-xs px-2 py-1 rounded-full bg-zinc-900 text-white font-mono">excalidraw • 85k ⭐</span>
+  </div>
+  <div class="ml-auto flex items-center gap-1.5">
+    <button class="px-3 py-1.5 rounded-full bg-violet-600 text-white text-xs font-semibold">Share</button>
+    <button class="px-3 py-1.5 rounded-full border border-zinc-200 text-xs bg-white">Export PNG</button>
+  </div>
+</div>
+
+<div class="relative h-[calc(100vh-52px)]">
+  <canvas id="c" class="absolute inset-0 w-full h-full canvas"></canvas>
+
+  <!-- Floating toolbar -->
+  <div class="absolute top-3 left-1/2 -translate-x-1/2 toolbar bg-white border border-zinc-200 rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,.12)] p-1.5 flex items-center gap-1">
+    <button data-tool="hand" class="tool w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100" title="Hand (H)"><i data-lucide="hand" class="w-4 h-4"></i></button>
+    <button data-tool="select" class="tool w-9 h-9 rounded-xl bg-violet-600 text-white grid place-items-center" title="Select (V)"><i data-lucide="mouse-pointer-2" class="w-4 h-4"></i></button>
+    <div class="w-px h-6 bg-zinc-200 mx-1"></div>
+    <button data-tool="rect" class="tool w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100" title="Rectangle (R)"><i data-lucide="square" class="w-4 h-4"></i></button>
+    <button data-tool="circle" class="tool w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100" title="Circle (O)"><i data-lucide="circle" class="w-4 h-4"></i></button>
+    <button data-tool="line" class="tool w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100" title="Line (L)"><i data-lucide="minus" class="w-4 h-4"></i></button>
+    <button data-tool="arrow" class="tool w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100" title="Arrow (A)"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+    <button data-tool="pen" class="tool w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100" title="Draw (P)"><i data-lucide="pen-tool" class="w-4 h-4"></i></button>
+    <button data-tool="text" class="tool w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100" title="Text (T)"><i data-lucide="type" class="w-4 h-4"></i></button>
+    <div class="w-px h-6 bg-zinc-200 mx-1"></div>
+    <button onclick="undo()" class="w-9 h-9 rounded-xl grid place-items-center hover:bg-zinc-100"><i data-lucide="undo-2" class="w-4 h-4"></i></button>
+    <button onclick="clearAll()" class="w-9 h-9 rounded-xl grid place-items-center hover:bg-red-50 text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+  </div>
+
+  <!-- style bar -->
+  <div class="absolute bottom-4 left-1/2 -translate-x-1/2 toolbar bg-white border border-zinc-200 rounded-2xl shadow-xl p-2 flex items-center gap-2">
+    <span class="text-xs font-semibold px-2">Stroke</span>
+    <button onclick="setColor('#1a1a1a')" class="w-7 h-7 rounded-full bg-[#1a1a1a] ring-2 ring-violet-500 ring-offset-2"></button>
+    <button onclick="setColor('#7C3AED')" class="w-7 h-7 rounded-full bg-violet-600"></button>
+    <button onclick="setColor('#E11D48')" class="w-7 h-7 rounded-full bg-rose-600"></button>
+    <button onclick="setColor('#059669')" class="w-7 h-7 rounded-full bg-emerald-600"></button>
+    <button onclick="setColor('#2563EB')" class="w-7 h-7 rounded-full bg-blue-600"></button>
+    <div class="w-px h-6 bg-zinc-200"></div>
+    <span class="text-xs font-semibold">Size</span>
+    <input id="size" type="range" min="1" max="12" value="2" class="w-20">
+    <span class="text-xs font-mono bg-zinc-900 text-white px-2 py-1 rounded-full" id="coords">0, 0</span>
+  </div>
+
+  <div class="absolute top-3 left-3 bg-white border border-zinc-200 rounded-2xl p-3 shadow-lg max-w-[220px] hidden md:block">
+    <div class="text-xs font-bold">Excalidraw powers</div>
+    <div class="text-xs text-zinc-500 leading-relaxed mt-1">السبورة المفضلة لـ 85k مطور — ارسم مخططات، واير فريم، وأفكار في ثواني. كل شيء hand-drawn style.</div>
+    <div class="mt-2 flex gap-1 text-[11px]"><span class="px-2 py-1 rounded-full bg-violet-600 text-white">Infinite canvas</span><span class="px-2 py-1 rounded-full bg-zinc-900 text-white">Collaborative</span></div>
+  </div>
+</div>
+
+<script>
+lucide.createIcons();
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+let W,H, dpr=window.devicePixelRatio||1;
+function resize(){ W=canvas.clientWidth; H=canvas.clientHeight; canvas.width=W*dpr; canvas.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); draw(); }
+window.addEventListener('resize', resize);
+let tool='select', color='#1a1a1a', size=2;
+let shapes=[]; // {type,x,y,w,h, x2,y2, points[], color,size}
+let cur=null, dragging=false, start={x:0,y:0};
+
+function setColor(c){ color=c; document.querySelectorAll('[onclick^="setColor"]').forEach(b=>b.classList.remove('ring-2','ring-violet-500','ring-offset-2')); event.target.classList.add('ring-2','ring-violet-500','ring-offset-2'); }
+document.getElementById('size').addEventListener('input', e=> size=+e.target.value);
+document.querySelectorAll('.tool').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.tool').forEach(x=>x.classList.remove('bg-violet-600','text-white'));
+    b.classList.add('bg-violet-600','text-white');
+    tool=b.dataset.tool;
+    canvas.style.cursor = tool==='hand' ? 'grab' : tool==='text' ? 'text' : 'crosshair';
+  });
+});
+
+function getPos(e){
+  const r=canvas.getBoundingClientRect();
+  const x=(e.touches? e.touches[0].clientX : e.clientX)-r.left;
+  const y=(e.touches? e.touches[0].clientY : e.clientY)-r.top;
+  return {x,y};
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // grid dots
+  ctx.fillStyle='rgba(0,0,0,.06)';
+  for(let x=20;x<W;x+=24) for(let y=20;y<H;y+=24) { ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill(); }
+  shapes.forEach(s=>{
+    ctx.strokeStyle=s.color; ctx.lineWidth=s.size; ctx.lineCap='round'; ctx.lineJoin='round';
+    if(s.type==='rect'){ ctx.strokeRect(s.x, s.y, s.w, s.h); }
+    else if(s.type==='circle'){ const rx=Math.abs(s.w)/2, ry=Math.abs(s.h)/2; ctx.beginPath(); ctx.ellipse(s.x+s.w/2, s.y+s.h/2, rx, ry, 0,0,Math.PI*2); ctx.stroke(); }
+    else if(s.type==='line'){ ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x2, s.y2); ctx.stroke(); }
+    else if(s.type==='arrow'){ ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x2, s.y2); ctx.stroke(); const ang=Math.atan2(s.y2-s.y, s.x2-s.x); const len=10; ctx.beginPath(); ctx.moveTo(s.x2,s.y2); ctx.lineTo(s.x2 - len*Math.cos(ang-0.4), s.y2 - len*Math.sin(ang-0.4)); ctx.lineTo(s.x2 - len*Math.cos(ang+0.4), s.y2 - len*Math.sin(ang+0.4)); ctx.closePath(); ctx.fillStyle=s.color; ctx.fill(); }
+    else if(s.type==='pen'){ if(s.points.length<2) return; ctx.beginPath(); ctx.moveTo(s.points[0].x,s.points[0].y); for(let i=1;i<s.points.length;i++) ctx.lineTo(s.points[i].x,s.points[i].y); ctx.stroke(); }
+    else if(s.type==='text'){ ctx.fillStyle=s.color; ctx.font=`${14+s.size*1.2}px Inter`; ctx.fillText(s.text||'Text', s.x, s.y); }
+  });
+  if(cur){
+    ctx.strokeStyle=color; ctx.lineWidth=size; ctx.setLineDash([6,4]);
+    if(cur.type==='rect') ctx.strokeRect(cur.x, cur.y, cur.w, cur.h);
+    else if(cur.type==='circle'){ const rx=Math.abs(cur.w)/2, ry=Math.abs(cur.h)/2; ctx.beginPath(); ctx.ellipse(cur.x+cur.w/2, cur.y+cur.h/2, rx, ry, 0,0,Math.PI*2); ctx.stroke(); }
+    else if(cur.type==='line' || cur.type==='arrow'){ ctx.beginPath(); ctx.moveTo(cur.x,cur.y); ctx.lineTo(cur.x2,cur.y2); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+}
+canvas.addEventListener('pointerdown', e=>{
+  const p=getPos(e);
+  start=p; dragging=true;
+  if(tool==='pen'){ cur={type:'pen', points:[p], color, size}; }
+  else if(tool==='text'){ const t=prompt('اكتب النص:','Hello Excalidraw'); if(t) shapes.push({type:'text', x:p.x, y:p.y, text:t, color, size}); draw(); dragging=false; return; }
+  else if(['rect','circle','line','arrow'].includes(tool)){ cur={type:tool, x:p.x, y:p.y, w:0, h:0, x2:p.x, y2:p.y, color, size}; }
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e=>{
+  const p=getPos(e);
+  document.getElementById('coords').textContent=Math.round(p.x)+', '+Math.round(p.y);
+  if(!dragging||!cur) return;
+  if(cur.type==='pen'){ cur.points.push(p); }
+  else { cur.w=p.x - cur.x; cur.h=p.y - cur.y; cur.x2=p.x; cur.y2=p.y; }
+  draw();
+});
+canvas.addEventListener('pointerup', e=>{
+  if(!dragging) return;
+  dragging=false;
+  if(cur){ if(cur.type==='pen' && cur.points.length>1) shapes.push(cur); else if(cur.type!=='pen' && (Math.abs(cur.w)>4 || Math.abs(cur.x2-cur.x)>4)) shapes.push(cur); cur=null; draw(); save(); }
+});
+function undo(){ shapes.pop(); draw(); save(); }
+function clearAll(){ if(confirm('مسح كل شيء؟')) {shapes=[]; draw(); save();} }
+function save(){ localStorage.setItem('sketch', JSON.stringify(shapes)); }
+function load(){ try{ const d=JSON.parse(localStorage.getItem('sketch')); if(d) shapes=d; }catch(e){} }
+// demo shapes
+shapes=[
+  {type:'rect', x:120, y:90, w:140, h:70, color:'#1a1a1a', size:2},
+  {type:'circle', x:360, y:100, w:80, h:80, color:'#7C3AED', size:2.5},
+  {type:'arrow', x:260, y:125, x2:360, y2:125, color:'#1a1a1a', size:2},
+  {type:'text', x:135, y:125, text:'Idea', color:'#1a1a1a', size:3},
+  {type:'text', x:375, y:145, text:'Ship', color:'#7C3AED', size:3},
+];
+load(); resize(); draw();
+</script>
+</body>
+</html>

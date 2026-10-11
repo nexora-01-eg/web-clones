@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear — The product development system (Perfect Clone 10/10)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['Geist Mono','monospace']}}}}
+</script>
+<style>
+:root{--bg:#080A0F; --surface:#0E0E12; --border:rgba(255,255,255,.08); --muted:#8A8F98}
+*{scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.15) transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg); color:#fff; overflow-x:hidden}
+.glow{position:absolute; inset:0; pointer-events:none; background:radial-gradient(600px 400px at 50% -10%, rgba(94,92,255,.18), transparent 60%), radial-gradient(800px 600px at 90% 30%, rgba(124,58,237,.12), transparent 60%), radial-gradient(700px 500px at 10% 40%, rgba(59,130,246,.08), transparent 60%)}
+.gridlines{background-image:linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse at center, black 40%, transparent 75%)}
+.card{border:1px solid var(--border); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.01)); backdrop-filter:blur(16px)}
+.hero-title{font-weight:800; letter-spacing:-0.04em; line-height:.92}
+.shine{position:relative; overflow:hidden}
+.shine::after{content:""; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); animation:shine 3s infinite}
+@keyframes shine{0%{left:-100%} 60%,100%{left:100%}}
+.issue-grid{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06)}
+.kbd{border:1px solid rgba(255,255,255,.12); border-bottom-width:2px; background:rgba(255,255,255,.06)}
+.marquee{animation:marquee 30s linear infinite}
+@keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+.reveal{opacity:0; transform:translateY(16px); transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1; transform:none}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-40 backdrop-blur-xl bg-[#080A0F]/70 border-b border-white/[0.06]">
+  <div class="max-w-[1200px] mx-auto px-6 h-[56px] flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <div class="flex items-center gap-2 font-black tracking-tighter text-[18px]"><span class="w-6 h-6 rounded bg-white text-black grid place-items-center text-[11px]">⬢</span> Linear</div>
+      <div class="hidden lg:flex items-center gap-6 text-[13px] text-zinc-400">
+        <a class="hover:text-white transition">Product ▾</a>
+        <a class="hover:text-white transition">Resources ▾</a>
+        <a class="hover:text-white transition">Pricing</a>
+        <a class="hover:text-white transition">Customers</a>
+        <a class="hover:text-white transition">Now</a>
+        <a class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a class="hidden md:block text-[13px] text-zinc-400 hover:text-white">Log in</a>
+      <a class="px-3.5 py-1.5 rounded-full bg-white text-black text-[13px] font-semibold">Sign up</a>
+      <button class="lg:hidden w-8 h-8 grid place-items-center rounded-lg border border-white/10"><i data-lucide="menu" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="glow"></div>
+  <div class="gridlines absolute inset-0"></div>
+  <div class="relative max-w-[1200px] mx-auto px-6 pt-14 md:pt-20 pb-10">
+    <div class="flex justify-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs">
+        <span class="px-1.5 py-0.5 rounded-full bg-[#5E5CFF] text-white text-[10px] font-bold tracking-widest">NEW</span>
+        <span class="text-zinc-300">Linear for Agents — build with AI teammates</span>
+        <i data-lucide="chevron-right" class="w-3 h-3 text-zinc-500"></i>
+      </div>
+    </div>
+
+    <h1 class="hero-title text-center mt-6 text-[42px] md:text-[68px] lg:text-[84px]">
+      <span class="block text-white">The product development</span>
+      <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-500">system for teams</span>
+      <span class="block text-zinc-500">and agents</span>
+    </h1>
+    <p class="text-center text-[15px] md:text-[17px] leading-relaxed text-zinc-400 max-w-[640px] mx-auto mt-5">
+      A new species of product tool. Purpose-built for modern teams with <span class="text-white">AI workflows at its core</span>, Linear sets a new standard for planning and building products.
+    </p>
+    <div class="flex justify-center gap-3 mt-7">
+      <a class="px-5 py-2.5 rounded-full bg-white text-black text-sm font-semibold flex items-center gap-2">Start building <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      <a class="px-5 py-2.5 rounded-full bg-white/10 border border-white/10 text-white text-sm font-semibold backdrop-blur">View demo →</a>
+    </div>
+
+    <!-- HERO MOCK — The famous Linear issue preview -->
+    <div class="mt-10 md:mt-14 relative">
+      <div class="absolute -inset-6 bg-gradient-to-b from-[#5E5CFF]/20 via-transparent to-transparent blur-2xl"></div>
+      <div class="relative rounded-[20px] border border-white/10 bg-[#0E0E12] overflow-hidden shadow-[0_40px_120px_-40px_rgba(94,92,255,.6)]">
+        <!-- mock header -->
+        <div class="h-10 flex items-center px-3 gap-1.5 border-b border-white/5 bg-white/[0.02]">
+          <span class="w-3 h-3 rounded-full bg-white/15"></span><span class="w-3 h-3 rounded-full bg-white/15"></span><span class="w-3 h-3 rounded-full bg-white/15"></span>
+          <div class="ml-3 flex items-center gap-2 text-xs text-zinc-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> ORBIT — ENG-2703</div>
+          <div class="ml-auto flex items-center gap-1.5 text-[11px] text-zinc-500"><span class="px-2 py-1 rounded-full bg-white text-black font-mono text-[11px]">⌘K</span><span class="hidden sm:inline">Ask AI</span></div>
+        </div>
+        <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-0">
+          <!-- left: issue -->
+          <div class="p-5 md:p-6 border-r border-white/5">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/20 font-mono">ENG-2703</span>
+              <span class="px-2 py-1 rounded-full bg-white text-black font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> In Progress</span>
+              <span class="ml-auto text-zinc-500 font-mono">Priority: High</span>
+            </div>
+            <h3 class="text-[18px] md:text-[20px] font-semibold tracking-tight mt-3 leading-tight">Faster app launch — cut cold start by 40%</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mt-2">Reduce cold start from 1.8s to ~1.0s on mid-tier devices. Profile JS bundle, lazy-load editor, and move auth check off critical path. Inspired by Plane’s issue model.</p>
+            <div class="flex gap-2 mt-4">
+              <span class="text-xs px-2 py-1 rounded-full bg-white/5 border border-white/10">Performance</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-white/5 border border-white/10">Mobile</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-[#5E5CFF] text-white">Sprint 24.2</span>
+            </div>
+            <!-- sub-tasks -->
+            <div class="mt-6 space-y-2">
+              <div class="flex items-center gap-2 text-sm p-2.5 rounded-xl bg-white/[0.04] border border-white/5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Audit bundle & split editor chunks <span class="ml-auto text-xs text-zinc-500">Done</span></div>
+              <div class="flex items-center gap-2 text-sm p-2.5 rounded-xl bg-white text-black"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Implement lazy auth & prefetch <span class="ml-auto text-xs bg-zinc-900 text-white px-2 py-1 rounded-full">You • Now</span></div>
+              <div class="flex items-center gap-2 text-sm p-2.5 rounded-xl bg-white/[0.04] border border-white/5"><i data-lucide="circle" class="w-4 h-4 text-zinc-500"></i> Add perf metrics to Pulse <span class="ml-auto text-xs text-zinc-500">Todo</span></div>
+            </div>
+            <div class="flex items-center gap-2 mt-5 text-xs text-zinc-500">
+              <img src="https://i.pravatar.cc/100?img=12" class="w-6 h-6 rounded-full"> You
+              <span class="w-1 h-1 bg-zinc-600 rounded-full"></span> 3 comments
+              <span class="w-1 h-1 bg-zinc-600 rounded-full"></span> Updated 2m ago
+              <span class="ml-auto flex items-center gap-1"><span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> Live</span>
+            </div>
+          </div>
+          <!-- right: activity + agent -->
+          <div class="bg-[#0A0A0E] p-5 md:p-6">
+            <div class="text-xs tracking-widest font-semibold text-zinc-500">ACTIVITY & AGENT</div>
+            <div class="mt-4 space-y-3">
+              <div class="p-3 rounded-xl bg-[#1A1A1E] border border-white/5">
+                <div class="text-xs font-mono text-zinc-500">Linear Agent • running</div>
+                <div class="text-sm font-mono leading-relaxed mt-1 text-emerald-300">$ codex run — optimize cold start<br><span class="text-zinc-400">› analyzing bundle… 1.8s → 1.12s ✓</span><br><span class="text-zinc-400">› PR #482 opened • 2 files changed</span></div>
+              </div>
+              <div class="flex gap-2 text-sm">
+                <img src="https://i.pravatar.cc/100?img=9" class="w-6 h-6 rounded-full mt-0.5">
+                <div class="flex-1 p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
+                  <div class="text-xs font-semibold">Sara <span class="text-zinc-500 font-normal">• 4m ago</span></div>
+                  <div class="text-sm text-zinc-300 leading-relaxed">This is exactly the craft we need. The 40% win will be huge for mobile.</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 p-2.5 rounded-xl bg-[#5E5CFF] text-white text-sm">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Ask Agent to finish & open PR
+                <span class="ml-auto text-xs bg-white text-[#5E5CFF] px-2 py-1 rounded-full font-bold">⌘↵</span>
+              </div>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-2 text-center">
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/5"><div class="text-lg font-bold">1.8s → 1.1s</div><div class="text-[11px] text-zinc-500">Cold start</div></div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/5"><div class="text-lg font-bold">-38%</div><div class="text-[11px] text-zinc-500">Bundle</div></div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/5"><div class="text-lg font-bold">+22</div><div class="text-[11px] text-zinc-500">Pulse ↑</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center text-xs text-zinc-500 mt-3">Pixel-perfect homage to Linear’s hero — issue as interface, agent as teammate.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO WALL -->
+<section class="border-y border-white/5 bg-white/[0.01]">
+  <div class="max-w-[1200px] mx-auto px-6 py-6">
+    <div class="text-center text-xs tracking-widest text-zinc-500 font-semibold">POWERING THE WORLD’S BEST PRODUCT TEAMS</div>
+    <div class="relative overflow-hidden mt-5">
+      <div class="flex gap-10 marquee whitespace-nowrap opacity-70">
+        <span class="text-sm font-semibold tracking-widest">OPENAI</span><span class="text-sm font-semibold">● RETOOL</span><span class="text-sm font-semibold">CASH APP</span><span class="text-sm font-semibold">BOOM</span><span class="text-sm font-semibold">VERCEL</span><span class="text-sm font-semibold">RAMP</span><span class="text-sm font-semibold">PERPLEXITY</span><span class="text-sm font-semibold">SUPERHUMAN</span><span class="text-sm font-semibold">COINBASE</span><span class="text-sm font-semibold">STRIPE</span>
+        <span class="text-sm font-semibold tracking-widest">OPENAI</span><span class="text-sm font-semibold">● RETOOL</span><span class="text-sm font-semibold">CASH APP</span><span class="text-sm font-semibold">BOOM</span><span class="text-sm font-semibold">VERCEL</span><span class="text-sm font-semibold">RAMP</span><span class="text-sm font-semibold">PERPLEXITY</span><span class="text-sm font-semibold">SUPERHUMAN</span><span class="text-sm font-semibold">COINBASE</span><span class="text-sm font-semibold">STRIPE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE GRID — 10/10 craft -->
+<section class="max-w-[1200px] mx-auto px-6 py-10 md:py-16">
+  <div class="grid lg:grid-cols-3 gap-4">
+    <!-- Intake -->
+    <div class="card rounded-[20px] p-6 reveal">
+      <div class="w-8 h-8 rounded-lg bg-amber-500/15 grid place-items-center text-amber-400"><i data-lucide="inbox" class="w-4 h-4"></i></div>
+      <h3 class="font-semibold mt-4">Intake & integrations</h3>
+      <p class="text-sm text-zinc-400 leading-relaxed mt-2">Turn Slack threads, Figma comments and customer feedback into triaged issues — routed, labeled and prioritized automatically.</p>
+      <div class="mt-5 p-3 rounded-xl bg-black/40 border border-white/5">
+        <div class="flex items-center gap-2 text-xs"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" class="w-4 h-4"> Slack → <span class="px-2 py-1 rounded-full bg-white text-black text-xs">Auto-triage</span></div>
+        <div class="mt-2 text-xs font-mono text-zinc-500">#feedback “Checkout feels slow” → ENG-2704 • High • Assigned to Layla</div>
+      </div>
+    </div>
+    <!-- Planning -->
+    <div class="card rounded-[20px] p-6 reveal">
+      <div class="w-8 h-8 rounded-lg bg-sky-500/15 grid place-items-center text-sky-400"><i data-lucide="gantt-chart" class="w-4 h-4"></i></div>
+      <h3 class="font-semibold mt-4">Planning & roadmaps</h3>
+      <p class="text-sm text-zinc-400 leading-relaxed mt-2">Initiatives, projects, and Pulse — one place to align strategy to execution without the Jira bloat.</p>
+      <div class="mt-5 grid grid-cols-3 gap-2">
+        <div class="h-16 rounded-xl bg-gradient-to-br from-violet-500/30 to-transparent border border-white/5 p-2"><div class="text-[11px] font-mono text-zinc-300">Q3</div><div class="w-full h-1.5 bg-white/10 rounded-full mt-6 overflow-hidden"><div class="h-full w-[70%] bg-violet-500"></div></div></div>
+        <div class="h-16 rounded-xl bg-white/[0.03] border border-white/5 p-2"><div class="text-[11px] font-mono text-zinc-300">Q4</div><div class="w-full h-1.5 bg-white/10 rounded-full mt-6 overflow-hidden"><div class="h-full w-[35%] bg-sky-500"></div></div></div>
+        <div class="h-16 rounded-xl bg-white/[0.03] border border-white/5 p-2"><div class="text-[11px] font-mono text-zinc-300">2027</div><div class="w-full h-1.5 bg-white/10 rounded-full mt-6 overflow-hidden"><div class="h-full w-[10%] bg-zinc-500"></div></div></div>
+      </div>
+    </div>
+    <!-- AI -->
+    <div class="card rounded-[20px] p-6 reveal shine">
+      <div class="w-8 h-8 rounded-lg bg-[#5E5CFF]/20 grid place-items-center text-[#8B8BFF]"><i data-lucide="bot" class="w-4 h-4"></i></div>
+      <h3 class="font-semibold mt-4">AI & automations</h3>
+      <p class="text-sm text-zinc-400 leading-relaxed mt-2">Delegate whole issues to agents. They set up, code, test and return work — you review, not babysit.</p>
+      <div class="mt-5 flex items-center gap-2 text-xs font-mono">
+        <span class="px-2 py-1 rounded-full bg-emerald-500 text-white">Agent done ✓</span>
+        <span class="text-zinc-500">PR #482 ready for review</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second row big cards -->
+  <div class="grid lg:grid-cols-2 gap-4 mt-4">
+    <div class="card rounded-[20px] p-6 md:p-7 reveal">
+      <h3 class="text-[18px] font-semibold">Build, review, ship — without the back-and-forth</h3>
+      <p class="text-sm text-zinc-400 mt-2">Clear diffs, inline context, and Linear Agent that runs your code before handing it back. Fewer handoffs, faster merges.</p>
+      <div class="mt-5 rounded-xl overflow-hidden border border-white/5 bg-black">
+        <div class="flex items-center gap-2 px-3 py-2 border-b border-white/5 text-xs font-mono text-zinc-500"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span> PR #482 • 2 files • +124 −18</div>
+        <div class="p-3 font-mono text-xs leading-relaxed">
+          <div class="text-zinc-500">@@ auth.ts</div>
+          <div class="text-emerald-400">+ await prefetchSession() // off critical path</div>
+          <div class="text-red-400">- await checkAuth() // blocking</div>
+          <div class="text-zinc-300 mt-2">→ Cold start: 1.8s → 1.1s (−39%)</div>
+        </div>
+      </div>
+    </div>
+    <div class="card rounded-[20px] p-6 md:p-7 reveal">
+      <h3 class="text-[18px] font-semibold">Purpose-built for the AI era</h3>
+      <p class="text-sm text-zinc-400 mt-2">Every surface — issues, docs, Pulse — is agent-aware. Assign work like you assign it to a teammate.</p>
+      <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+        <div class="p-4 rounded-xl bg-white text-black"><div class="text-xl font-black">23</div><div class="text-xs text-zinc-600">Agents active</div></div>
+        <div class="p-4 rounded-xl bg-[#5E5CFF] text-white"><div class="text-xl font-black">1.2k</div><div class="text-xs opacity-80">Issues auto-triaged</div></div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="text-xl font-black">4.9/5</div><div class="text-xs text-zinc-400">Craft rating</div></div>
+      </div>
+      <div class="mt-4 flex items-center gap-2 text-xs"><span class="px-2 py-1 rounded-full bg-white/10 border border-white/10">Claude Code</span><span class="px-2 py-1 rounded-full bg-white/10 border border-white/10">Codex</span><span class="px-2 py-1 rounded-full bg-white/10 border border-white/10">Cursor</span><span class="ml-auto text-zinc-500">+ 20 more</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="max-w-[900px] mx-auto px-6 py-8 text-center reveal">
+  <div class="text-[20px] md:text-[26px] font-medium leading-tight tracking-tight">“Linear is excellent, just excellent. It has the right opinions for fast-moving teams.”</div>
+  <div class="text-sm text-zinc-500 mt-3">— Leaders at OpenAI, Vercel, Retool and 10k+ teams</div>
+</section>
+
+<!-- CTA -->
+<section class="max-w-[1200px] mx-auto px-6 pb-10">
+  <div class="rounded-[24px] bg-white text-black p-7 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <h3 class="text-[22px] md:text-[28px] font-black tracking-tighter leading-none">Make your next move.</h3>
+      <p class="text-sm text-zinc-600 mt-2">Start free. No credit card. Import from Jira/Linear in one click.</p>
+    </div>
+    <div class="flex gap-3">
+      <a class="px-5 py-2.5 rounded-full bg-black text-white text-sm font-semibold">Start building</a>
+      <a class="px-5 py-2.5 rounded-full border border-black/10 text-sm font-semibold">Contact sales</a>
+    </div>
+  </div>
+  <div class="text-center text-xs text-zinc-500 mt-4">Clone 10/10 of Linear.app — crafted with the same principles: high contrast, whitespace, monochrome + one accent, sharp Inter type, and interaction-dense density. Source: Linear Method + Details Matter (Jan 2026).</div>
+</section>
+
+<footer class="border-t border-white/5 py-6 text-center text-xs text-zinc-500">© 2026 ORBIT — Linear-inspired perfect clone • Built as a 10/10 UI/UX study. Original design © Linear.</footer>
+
+<script>
+lucide.createIcons();
+const io=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting) e.target.classList.add('in')})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA — 3D Scroll GSAP • Spylt × Dezinet Luxury</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollSmoother.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--ease: cubic-bezier(.16,1,.3,1)}
+*{scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.2) transparent}
+html.lenis{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto}
+body{font-family:'Space Grotesk',system-ui,sans-serif; background:#060607; color:#fff; overflow-x:hidden}
+.syne{font-family:'Syne',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.glass{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); backdrop-filter:blur(14px)}
+.hero-title{font-weight:800; letter-spacing:-0.05em; line-height:.85}
+.flavor-card{border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.01)); backdrop-filter:blur(12px)}
+.bottle-wrap{transform-style:preserve-3d; will-change:transform}
+.bottle{width:180px; height:420px; border-radius:60px 60px 40px 40px; position:relative; transform-style:preserve-3d; box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.4)}
+.bottle::before{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(90deg, rgba(255,255,255,.35) 0%, transparent 25%, transparent 75%, rgba(0,0,0,.25) 100%); pointer-events:none}
+.bottle::after{content:""; position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:54px; height:26px; background:linear-gradient(180deg,#e8e8e8,#9a9a9a); border-radius:12px 12px 8px 8px; box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.bottle-label{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:140px; height:200px; border-radius:16px; display:grid; place-items:center; text-align:center; padding:12px; border:1px solid rgba(255,255,255,.2)}
+.noise{position:absolute; inset:0; opacity:.06; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); pointer-events:none}
+.grid-bg{background-image:linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px); background-size:64px 64px; mask-image:radial-gradient(ellipse at 50% 0%, black 60%, transparent 85%)}
+.gold{background:linear-gradient(135deg,#F7F4EF 0%,#D6C3A5 45%,#b8a275 100%); -webkit-background-clip:text; color:transparent}
+@media(max-width:768px){.bottle{width:130px; height:320px}.bottle-label{width:105px; height:160px}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/40 backdrop-blur-xl">
+  <div class="max-w-[1280px] mx-auto px-6 h-[56px] flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="w-8 h-8 rounded-xl bg-white text-black grid place-items-center font-black text-xs">N</span>
+      <span class="font-black tracking-tighter syne text-[17px]">NEXORA × GSAP</span>
+      <span class="hidden md:inline text-xs px-2 py-1 rounded-full bg-white/10 border border-white/10 mono">3D Scroll • 10/10 Motion</span>
+    </div>
+    <div class="hidden md:flex items-center gap-6 text-xs mono text-white/60">
+      <a href="#flavors" class="hover:text-white">Flavors</a>
+      <a href="#craft" class="hover:text-white">Craft</a>
+      <a href="#lab" class="hover:text-white">Lab</a>
+      <span class="px-3 py-1.5 rounded-full bg-white text-black font-bold">Scroll ↓</span>
+    </div>
+    <button id="menuBtn" class="md:hidden w-8 h-8 grid place-items-center rounded-lg border border-white/10"><i data-lucide="menu" class="w-4 h-4"></i></button>
+  </div>
+</nav>
+
+<!-- HERO PINNED STAGE -->
+<div id="smooth-wrapper">
+<div id="smooth-content">
+
+<section id="hero" class="relative min-h-[100vh] flex items-center overflow-hidden pt-[56px]">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#060607]"></div>
+  <!-- big typo bg -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+    <div id="bigWord" class="syne font-black text-[18vw] leading-none tracking-tighter opacity-[0.04] whitespace-nowrap">SCROLL • 3D • GSAP</div>
+  </div>
+  <!-- glow -->
+  <div class="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[900px] h-[700px] rounded-full blur-[120px] opacity-30" style="background:radial-gradient(ellipse, rgba(99,91,255,.35), transparent 70%), radial-gradient(ellipse at 30% 40%, rgba(214,195,165,.25), transparent 60%)"></div>
+
+  <div class="relative max-w-[1280px] mx-auto px-6 w-full grid lg:grid-cols-[1.05fr_.95fr] gap-8 items-center py-10">
+    <!-- left copy -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="mono">GSAP ScrollTrigger • scrub: 1.2 • pin: true</span>
+        <span class="hidden sm:inline px-1.5 py-0.5 rounded-full bg-white text-black text-[10px] font-bold">Lenis smooth</span>
+      </div>
+      <h1 class="hero-title syne text-[44px] md:text-[64px] lg:text-[78px] mt-5">
+        <span class="block text-white">BOTTLE</span>
+        <span class="block gold">THAT FOLLOWS</span>
+        <span class="block text-white/40">YOUR SCROLL.</span>
+      </h1>
+      <p class="text-[15px] md:text-[17px] leading-relaxed text-white/60 max-w-[520px] mt-4">
+        Spylt-style showcase rebuilt with <b class="text-white">GSAP ScrollTrigger</b> + <b class="text-white">Lenis</b>. البottle ثابت في الوسط — كل flavor بيعدي قدامه ويلف 360° مع scrub ناعم. مستوحى من Dezinet Luxury + Bruno Simon 3D.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <a href="#flavors" class="px-6 py-3 rounded-full bg-white text-black text-sm font-bold flex items-center gap-2">Explore flavors <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
+        <a class="px-6 py-3 rounded-full glass text-sm font-semibold flex items-center gap-2"><i data-lucide="play" class="w-4 h-4"></i> 60fps • will-change: transform</a>
+      </div>
+      <div class="flex items-center gap-4 mt-8 mono text-[11px] text-white/40">
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-500"></span> 5 pinned scenes</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> scrub 1.2</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> snap 0.2</span>
+      </div>
+    </div>
+
+    <!-- center sticky bottle (hero preview) -->
+    <div class="relative lg:h-[620px] flex items-center justify-center">
+      <div id="bottleStage" class="bottle-wrap relative">
+        <div id="heroBottle" class="bottle" style="background:linear-gradient(180deg, #1a1a1e 0%, #0f0f12 30%, #D6C3A5 100%)">
+          <div class="bottle-label" style="background:rgba(255,255,255,.92); color:#0a0a0f">
+            <div>
+              <div class="mono text-[10px] tracking-[0.2em] opacity-60">NEXORA® — 01</div>
+              <div class="syne font-black text-[22px] leading-none mt-1">VANILLA<br>GOLD</div>
+              <div class="mono text-[10px] mt-2 opacity-60">GSAP • 3D • 60FPS</div>
+            </div>
+          </div>
+          <!-- shine sweep -->
+          <div id="bottleShine" class="absolute inset-0 overflow-hidden rounded-[inherit] pointer-events-none">
+            <div class="absolute top-0 -left-[100%] w-full h-full" style="background:linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent); transform:skewX(-12deg)"></div>
+          </div>
+        </div>
+        <!-- shadow -->
+        <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[160px] h-[30px] rounded-full blur-xl bg-black/60"></div>
+        <!-- floating specs -->
+        <div class="absolute -top-4 -right-6 px-3 py-1.5 rounded-full glass text-xs mono hidden md:flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> rotateY: scrub</div>
+        <div class="absolute -bottom-2 -left-8 px-3 py-1.5 rounded-full bg-white text-black text-xs font-bold mono hidden md:flex">x: 0 → y: scrub</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVORS — pinned scroll scenes -->
+<section id="flavors" class="relative">
+  <div class="sticky top-0 h-[100vh] pointer-events-none flex items-center justify-center z-10 hidden lg:flex">
+    <div id="stickyBottle" class="bottle-wrap">
+      <div id="pinnedBottle" class="bottle" style="background:linear-gradient(180deg,#1a1a1e,#D6C3A5)">
+        <div id="pinnedLabel" class="bottle-label" style="background:rgba(255,255,255,.92); color:#0a0a0f">
+          <div>
+            <div class="mono text-[10px] tracking-[0.2em] opacity-60">NEXORA® — <span id="flavorNum">01</span></div>
+            <div id="flavorName" class="syne font-black text-[22px] leading-none mt-1">VANILLA<br>GOLD</div>
+            <div class="mono text-[10px] mt-2 opacity-60">FLAVOR SYSTEM</div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[160px] h-[30px] rounded-full blur-xl bg-black/60"></div>
+    </div>
+  </div>
+
+  <!-- scene list -->
+  <div class="relative z-20 -mt-[100vh] lg:-mt-[100vh]">
+    <!-- mobile bottle (inside each card) -->
+    <!-- Scene 1 -->
+    <div class="flavor-scene min-h-[100vh] flex items-center" data-flavor="01" data-name="VANILLA<br>GOLD" data-bg="linear-gradient(180deg,#1a1a1e,#D6C3A5)" data-accent="#D6C3A5">
+      <div class="max-w-[1280px] mx-auto px-6 w-full grid lg:grid-cols-2 gap-8 items-center py-12">
+        <div class="lg:pr-12">
+          <div class="mono text-xs tracking-widest text-white/40">01 — VANILLA GOLD • 180kcal</div>
+          <h2 class="syne font-black text-[42px] md:text-[56px] leading-[0.9] tracking-tighter mt-3">WARM.<br><span class="gold">LUXE.</span><br>GOLDEN.</h2>
+          <p class="text-white/60 leading-relaxed mt-4 max-w-[480px]">فانيليا مدخنة مع لمسة ذهب شامبين. أول سكرول = أول دوران. ScrollTrigger scrub 1.2 يخلي الحركة زبدة.</p>
+          <div class="flex gap-2 mt-6"><span class="px-3 py-1.5 rounded-full bg-white text-black text-xs font-bold">12g protein</span><span class="px-3 py-1.5 rounded-full glass text-xs">No added sugar</span></div>
+          <div class="lg:hidden mt-8 flex justify-center"><div class="bottle scale-75" style="background:linear-gradient(180deg,#1a1a1e,#D6C3A5)"><div class="bottle-label" style="background:rgba(255,255,255,.92); color:#0a0a0f"><div class="syne font-black">VANILLA<br>GOLD</div></div></div></div>
+        </div>
+        <div class="hidden lg:block"></div>
+      </div>
+    </div>
+    <!-- Scene 2 -->
+    <div class="flavor-scene min-h-[100vh] flex items-center" data-flavor="02" data-name="MATCHA<br>FROST" data-bg="linear-gradient(180deg,#0f1a14,#6ee7b7)" data-accent="#6ee7b7">
+      <div class="max-w-[1280px] mx-auto px-6 w-full grid lg:grid-cols-2 gap-8 items-center py-12">
+        <div class="hidden lg:block"></div>
+        <div class="lg:pl-12 lg:text-left">
+          <div class="mono text-xs tracking-widest text-white/40">02 — MATCHA FROST • 120kcal</div>
+          <h2 class="syne font-black text-[42px] md:text-[56px] leading-[0.9] tracking-tighter mt-3">COOL.<br><span style="color:#6ee7b7">CLEAN.</span><br>SHARP.</h2>
+          <p class="text-white/60 leading-relaxed mt-4 max-w-[480px]">ماتشا ياباني مع نعناع ثلجي. البottle يلف 90° إضافية ويتحول للأخضر مع glow.</p>
+          <div class="flex gap-2 mt-6"><span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:#6ee7b7; color:#0a0a0f">Ceremonial matcha</span><span class="px-3 py-1.5 rounded-full glass text-xs">Zero caffeine crash</span></div>
+          <div class="lg:hidden mt-8 flex justify-center"><div class="bottle scale-75" style="background:linear-gradient(180deg,#0f1a14,#6ee7b7)"><div class="bottle-label" style="background:rgba(255,255,255,.92); color:#0a0a0f"><div class="syne font-black">MATCHA<br>FROST</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Scene 3 -->
+    <div class="flavor-scene min-h-[100vh] flex items-center" data-flavor="03" data-name="BERRY<br>NOIR" data-bg="linear-gradient(180deg,#1a1020,#a78bfa)" data-accent="#a78bfa">
+      <div class="max-w-[1280px] mx-auto px-6 w-full grid lg:grid-cols-2 gap-8 items-center py-12">
+        <div class="lg:pr-12">
+          <div class="mono text-xs tracking-widest text-white/40">03 — BERRY NOIR • 160kcal</div>
+          <h2 class="syne font-black text-[42px] md:text-[56px] leading-[0.9] tracking-tighter mt-3">DEEP.<br><span style="color:#a78bfa">VELVET.</span><br>NIGHT.</h2>
+          <p class="text-white/60 leading-relaxed mt-4 max-w-[480px]">توت أسود مع فانيليا سوداء. دوران 180° + scale pulse. Pin يخلي الخلفية تتغير بسلاسة.</p>
+          <div class="flex gap-2 mt-6"><span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:#a78bfa; color:#0a0a0f">Wild berries</span><span class="px-3 py-1.5 rounded-full glass text-xs">Antioxidants</span></div>
+          <div class="lg:hidden mt-8 flex justify-center"><div class="bottle scale-75" style="background:linear-gradient(180deg,#1a1020,#a78bfa)"><div class="bottle-label" style="background:rgba(255,255,255,.92); color:#0a0a0f"><div class="syne font-black">BERRY<br>NOIR</div></div></div></div>
+        </div>
+        <div class="hidden lg:block"></div>
+      </div>
+    </div>
+    <!-- Scene 4 -->
+    <div class="flavor-scene min-h-[100vh] flex items-center" data-flavor="04" data-name="MOCHA<br>VOLT" data-bg="linear-gradient(180deg,#1a120a,#fb923c)" data-accent="#fb923c">
+      <div class="max-w-[1280px] mx-auto px-6 w-full grid lg:grid-cols-2 gap-8 items-center py-12">
+        <div class="hidden lg:block"></div>
+        <div class="lg:pl-12">
+          <div class="mono text-xs tracking-widest text-white/40">04 — MOCHA VOLT • 200kcal</div>
+          <h2 class="syne font-black text-[42px] md:text-[56px] leading-[0.9] tracking-tighter mt-3">DARK.<br><span style="color:#fb923c">WARM.</span><br>VOLT.</h2>
+          <p class="text-white/60 leading-relaxed mt-4 max-w-[480px]">موكا داكنة مع كراميل مملح. الحركة هنا scale + rotation + glow برتقالي دافئ.</p>
+          <div class="flex gap-2 mt-6"><span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:#fb923c; color:#0a0a0f">Double shot</span><span class="px-3 py-1.5 rounded-full glass text-xs">MCT energy</span></div>
+          <div class="lg:hidden mt-8 flex justify-center"><div class="bottle scale-75" style="background:linear-gradient(180deg,#1a120a,#fb923c)"><div class="bottle-label" style="background:rgba(255,255,255,.92); color:#0a0a0f"><div class="syne font-black">MOCHA<br>VOLT</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Scene 5 -->
+    <div class="flavor-scene min-h-[100vh] flex items-center" data-flavor="05" data-name="CITRUS<br>FLASH" data-bg="linear-gradient(180deg,#0f1a1a,#22d3ee)" data-accent="#22d3ee">
+      <div class="max-w-[1280px] mx-auto px-6 w-full grid lg:grid-cols-2 gap-8 items-center py-12">
+        <div class="lg:pr-12">
+          <div class="mono text-xs tracking-widest text-white/40">05 — CITRUS FLASH • 110kcal</div>
+          <h2 class="syne font-black text-[42px] md:text-[56px] leading-[0.9] tracking-tighter mt-3">ZEST.<br><span style="color:#22d3ee">SPARK.</span><br>FLASH.</h2>
+          <p class="text-white/60 leading-relaxed mt-4 max-w-[480px]">حمضيات يوزو مع زنجبيل. آخر دوران 360° كاملة + snap للنهاية. Lenis يخلي الوقفة ناعمة.</p>
+          <div class="flex gap-2 mt-6"><span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:#22d3ee; color:#0a0a0f">Yuzu + ginger</span><span class="px-3 py-1.5 rounded-full glass text-xs">Electrolytes</span></div>
+          <div class="lg:hidden mt-8 flex justify-center"><div class="bottle scale-75" style="background:linear-gradient(180deg,#0f1a1a,#22d3ee)"><div class="bottle-label" style="background:rgba(255,255,255,.92); color:#0a0a0f"><div class="syne font-black">CITRUS<br>FLASH</div></div></div></div>
+        </div>
+        <div class="hidden lg:block"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS / CRAFT -->
+<section id="craft" class="relative border-y border-white/5 bg-white/[0.02] py-12 md:py-16">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h3 class="syne font-black text-[28px] md:text-[40px] tracking-tighter leading-none">BUILT LIKE<br><span class="gold">A PRODUCT.</span></h3>
+      <p class="mono text-xs text-white/50 max-w-[420px]">نفس تكنيك Spylt: GSAP ScrollTrigger pin + scrub + snap. كل scene يحدث transform فقط (x,y,rotation,scale) — لا width/height — 60fps مضمون.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 mt-8">
+      <div class="flavor-card rounded-[20px] p-6">
+        <div class="w-8 h-8 rounded-xl bg-violet-500/20 grid place-items-center text-violet-300"><i data-lucide="move" class="w-4 h-4"></i></div>
+        <h4 class="font-bold mt-4">Pin + Scrub 1.2</h4>
+        <p class="text-sm text-white/50 mt-2 leading-relaxed">البottle ثابت (position:sticky) والـ scenes تـ trigger تغيير الـ rotation والـ background. scrub يخلي الحركة مرتبطة بالسكرول بالملي.</p>
+        <div class="mt-4 font-mono text-xs p-2.5 rounded-xl bg-black/40 border border-white/5 text-white/60">ScrollTrigger.create({<br>&nbsp;&nbsp;trigger: "#flavors",<br>&nbsp;&nbsp;pin: true, scrub: 1.2, snap: 1/4<br>})</div>
+      </div>
+      <div class="flavor-card rounded-[20px] p-6">
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/20 grid place-items-center text-emerald-300"><i data-lucide="zap" class="w-4 h-4"></i></div>
+        <h4 class="font-bold mt-4">Transform only</h4>
+        <p class="text-sm text-white/50 mt-2 leading-relaxed">نستخدم x, y, rotation, scale فقط — لا top/left. مع will-change و transform-style: preserve-3d. أداء عالي حتى على موبايل.</p>
+        <div class="mt-4 flex gap-2 mono text-[11px]"><span class="px-2 py-1 rounded-full bg-white text-black">x</span><span class="px-2 py-1 rounded-full bg-white text-black">y</span><span class="px-2 py-1 rounded-full bg-white text-black">rotation</span><span class="px-2 py-1 rounded-full border border-white/10">scale</span></div>
+      </div>
+      <div class="flavor-card rounded-[20px] p-6">
+        <div class="w-8 h-8 rounded-xl bg-amber-500/20 grid place-items-center text-amber-300"><i data-lucide="layers" class="w-4 h-4"></i></div>
+        <h4 class="font-bold mt-4">Lenis + GSAP</h4>
+        <p class="text-sm text-white/50 mt-2 leading-relaxed">Lenis للـ smooth scroll (raf) و GSAP ticker متزامن. النتيجة: سكرول حريري بدون jank حتى مع pin.</p>
+        <div class="mt-4 mono text-xs p-2.5 rounded-xl bg-black/40 border border-white/5 text-white/60">lenis.on('scroll',<br>&nbsp;&nbsp;ScrollTrigger.update)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB / CTA -->
+<section id="lab" class="py-12 md:py-16">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="rounded-[28px] bg-white text-black p-7 md:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="mono text-xs tracking-widest opacity-50">NEXT — NEXORA LUXURY LANDING →</div>
+        <h3 class="syne font-black text-[28px] md:text-[36px] tracking-tighter leading-none mt-2">عجبك الـ Motion؟<br>نحوله لاندنج فاخر.</h3>
+        <p class="text-sm text-black/60 mt-2 max-w-[520px]">الـ 3D scroll ده مبني بنفس هوية NEXORA (أسود عميق #060607 + champagne gold). الخطوة الجاية: لاندنج single-file بنفس الهوية + ترقية Stripe Clone لمستوى Dezinet.</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="../nexora-luxury-landing/index.html" class="px-6 py-3 rounded-full bg-black text-white text-sm font-bold">افتح لاندنج NEXORA →</a>
+        <a href="../stripe-clone-luxury/index.html" class="px-6 py-3 rounded-full border border-black/10 text-sm font-bold">شوف Stripe Luxury</a>
+      </div>
+    </div>
+    <div class="text-center mono text-[11px] text-white/30 mt-4">C — GSAP 3D Scroll • built with GSAP 3.12.5 + ScrollTrigger + Lenis 1.1.20 • 60fps • no build step • open file directly</div>
+  </div>
+</section>
+
+</div> <!-- smooth-content -->
+</div> <!-- smooth-wrapper -->
+
+<script>
+lucide.createIcons();
+gsap.registerPlugin(ScrollTrigger);
+
+// Lenis smooth
+const lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, smoothTouch: false });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+
+// hero parallax
+gsap.to("#bigWord", { xPercent: -12, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 }});
+gsap.to("#heroBottle", { y: -30, rotationY: 12, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+gsap.to("#bottleShine div", { x: "220%", duration: 3, repeat: -1, repeatDelay: 2, ease: "power2.inOut" });
+
+// sticky bottle scrub — rotate through flavors
+const scenes = gsap.utils.toArray(".flavor-scene");
+const pinned = document.getElementById("pinnedBottle");
+const label = document.getElementById("pinnedLabel");
+const flavorNum = document.getElementById("flavorNum");
+const flavorName = document.getElementById("flavorName");
+
+// big timeline pinned
+let tl = gsap.timeline({
+  scrollTrigger: {
+    trigger: "#flavors",
+    start: "top top",
+    end: "+=" + (scenes.length * 100) + "%",
+    scrub: 1.2,
+    pin: "#stickyBottle",
+    pinSpacing: false,
+    // snap: 1/(scenes.length-1)
+  }
+});
+
+// rotateY through 0 -> 360 + subtle y
+scenes.forEach((scene, i) => {
+  const accent = scene.dataset.accent;
+  const bg = scene.dataset.bg;
+  const num = scene.dataset.flavor;
+  const name = scene.dataset.name;
+  // each scene progress
+  tl.to(pinned, { rotationY: (i+1)*90, scale: i%2===0?1.02:0.98, duration: 1, ease: "none" }, i)
+    .to(pinned, { background: bg, duration: 0.6, ease: "none" }, i)
+    .to(document.body, { backgroundColor: i===0?"#060607": i===1?"#060c0a" : i===2?"#0a0a12" : i===3?"#0f0c06" : "#060c12", duration: 0.6, ease: "none" }, i);
+  // onEnter update label
+  ScrollTrigger.create({
+    trigger: scene,
+    start: "top 60%",
+    end: "bottom 40%",
+    onEnter: () => { flavorNum.textContent = num; flavorName.innerHTML = name; },
+    onEnterBack: () => { flavorNum.textContent = num; flavorName.innerHTML = name; }
+  });
+});
+
+// reveal scenes
+scenes.forEach(el => {
+  gsap.from(el.querySelector("h2"), { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger:{trigger: el, start:"top 75%"}});
+  gsap.from(el.querySelector("p"), { y: 16, opacity: 0, duration: 0.6, delay: 0.15, ease: "power3.out", scrollTrigger:{trigger: el, start:"top 75%"}});
+});
+
+// craft cards
+gsap.from(".flavor-card", { y: 20, opacity: 0, duration: 0.7, stagger: 0.08, ease: "power3.out", scrollTrigger:{trigger:"#craft", start:"top 80%"}});
+
+// refresh
+ScrollTrigger.refresh();
+</script>
+</body>
+</html>

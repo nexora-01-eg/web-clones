@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Clone — 10/10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>body{font-family:Inter,sans-serif}</style>
+</head>
+<body class="bg-[#0F0F0F] text-white antialiased">
+<header class="h-14 flex items-center px-3 gap-3 sticky top-0 bg-[#0F0F0F] z-20">
+  <span class="font-black flex items-center gap-1"><span class="w-7 h-7 rounded bg-red-600 text-white grid place-items-center text-xs">▶</span> YouTube</span>
+  <div class="hidden md:flex items-center mx-auto gap-2">
+    <div class="flex items-center bg-[#121212] border border-white/10 rounded-full overflow-hidden pl-4">
+      <input placeholder="Search" class="bg-transparent outline-none w-[360px] text-sm">
+      <span class="px-4 py-2 bg-white/10 border-l border-white/10"><i data-lucide="search" class="w-4 h-4"></i></span>
+    </div>
+    <span class="w-8 h-8 rounded-full bg-white/10 grid place-items-center"><i data-lucide="mic" class="w-4 h-4"></i></span>
+  </div>
+  <img src="https://i.pravatar.cc/100?img=12" class="w-8 h-8 rounded-full ml-auto">
+</header>
+<div class="flex gap-4 max-w-[1500px] mx-auto p-3">
+  <main class="flex-1 min-w-0">
+    <div class="aspect-video bg-black rounded-2xl overflow-hidden relative">
+      <img id="mainImg" src="https://picsum.photos/seed/yt1/900/500" class="w-full h-full object-cover">
+      <div class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-white/90 text-black grid place-items-center text-2xl">▶</span></div>
+      <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20"><div class="h-full w-[42%] bg-red-600"></div></div>
+    </div>
+    <h1 id="title" class="text-[18px] font-bold leading-tight mt-3">Building a 10/10 Kanban Board — Full Tutorial</h1>
+    <div class="flex items-center gap-3 mt-3">
+      <img src="https://i.pravatar.cc/100?img=15" class="w-9 h-9 rounded-full">
+      <div class="flex-1 min-w-0"><div class="text-sm font-semibold">Nexora Studio</div><div class="text-xs text-white/60">1.2M subscribers</div></div>
+      <button class="px-4 py-1.5 rounded-full bg-white text-black text-sm font-bold">Subscribe</button>
+      <button class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-sm"><span>👍 12k</span><span class="w-px h-4 bg-white/20"></span><span>👎</span></button>
+      <button class="px-3 py-1.5 rounded-full bg-white/10 text-sm">Share</button>
+    </div>
+    <div class="mt-3 bg-white/10 rounded-2xl p-3 text-sm">
+      <div class="font-bold">1.2M views • 2 weeks ago • <span class="text-sky-400">#buildinpublic</span></div>
+      <div class="text-white/80 mt-1">Learn how we cloned Plane, Linear, and n8n — all in one hall of fame. Code in description. Subscribe for 10/10 UI.</div>
+    </div>
+    <div class="mt-4">
+      <div class="font-bold text-sm">Comments • 342</div>
+      <div class="flex gap-2 mt-2">
+        <img src="https://i.pravatar.cc/100?img=12" class="w-7 h-7 rounded-full">
+        <div class="flex-1 flex gap-2"><input id="commentInput" placeholder="Add a comment..." class="flex-1 bg-transparent border-b border-white/20 outline-none text-sm py-1"><button onclick="addComment()" class="px-3 py-1 rounded-full bg-white text-black text-xs font-bold">Comment</button></div>
+      </div>
+      <div id="comments" class="mt-3 space-y-3"></div>
+    </div>
+  </main>
+  <aside class="w-[360px] hidden lg:block space-y-2">
+    <div class="flex gap-2 text-xs overflow-auto"><span class="px-2.5 py-1 rounded-full bg-white text-black">All</span><span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Music</span><span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Coding</span></div>
+    <div id="rec" class="space-y-2"></div>
+  </aside>
+</div>
+<script>
+lucide.createIcons();
+const vids=[
+  {id:1, title:'Figma to Code in 10 Minutes', ch:'DesignCode', views:'890k', img:'https://picsum.photos/seed/yt2/320/180'},
+  {id:2, title:'n8n Automation Crash Course', ch:'Flow', views:'420k', img:'https://picsum.photos/seed/yt3/320/180'},
+  {id:3, title:'Stripe Dashboard Breakdown', ch:'Fintech UI', views:'310k', img:'https://picsum.photos/seed/yt4/320/180'},
+  {id:4, title:'Notion Clone — Slash Commands', ch:'BuildCamp', views:'560k', img:'https://picsum.photos/seed/yt5/320/180'},
+];
+const rec=document.getElementById('rec');
+function renderRec(){
+  rec.innerHTML='';
+  vids.forEach(v=>{
+    const b=document.createElement('button');
+    b.className='flex gap-2 w-full text-left';
+    b.innerHTML=`<img src="${v.img}" class="w-[168px] h-[94px] rounded-xl object-cover"><div class="flex-1 min-w-0"><div class="text-sm font-medium leading-tight line-clamp-2">${v.title}</div><div class="text-xs text-white/60">${v.ch} • ${v.views} views</div></div>`;
+    b.onclick=()=>{ document.getElementById('mainImg').src=v.img.replace('320/180','900/500'); document.getElementById('title').textContent=v.title; window.scrollTo(0,0); };
+    rec.appendChild(b);
+  });
+}
+let comments=[{user:'sara', text:'This tutorial is 10/10! 🔥'},{user:'omar', text:'The Kanban drag is so smooth'}];
+function renderComments(){
+  const c=document.getElementById('comments'); c.innerHTML='';
+  comments.forEach(x=>{
+    const d=document.createElement('div');
+    d.className='flex gap-2 text-sm';
+    d.innerHTML=`<img src="https://i.pravatar.cc/100?img=14" class="w-7 h-7 rounded-full"><div><span class="font-semibold">@${x.user}</span><span class="text-white/80 ml-2">${x.text}</span></div>`;
+    c.appendChild(d);
+  });
+}
+function addComment(){
+  const v=document.getElementById('commentInput').value.trim(); if(!v) return;
+  comments.unshift({user:'you', text:v}); document.getElementById('commentInput').value=''; renderComments();
+}
+renderRec(); renderComments();
+</script>
+</body>
+</html>

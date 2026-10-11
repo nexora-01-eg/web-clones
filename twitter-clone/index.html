@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Clone — Timeline 10/10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>body{font-family:Inter,sans-serif}</style>
+</head>
+<body class="bg-black text-white antialiased">
+<div class="max-w-[600px] mx-auto border-x border-white/10 min-h-screen">
+  <div class="sticky top-0 bg-black/80 backdrop-blur border-b border-white/10 flex">
+    <button class="flex-1 py-3 font-bold border-b-2 border-white">For you</button>
+    <button class="flex-1 py-3 text-white/60">Following</button>
+  </div>
+  <div class="p-3 border-b border-white/10 flex gap-3">
+    <img src="https://i.pravatar.cc/100?img=12" class="w-10 h-10 rounded-full">
+    <div class="flex-1">
+      <textarea id="composer" placeholder="What is happening?!" class="w-full bg-transparent outline-none text-[18px] resize-none" rows="2"></textarea>
+      <div class="flex items-center justify-between mt-2">
+        <span class="text-sky-500 text-sm">🌍 Everyone can reply</span>
+        <button onclick="post()" class="px-5 py-1.5 rounded-full bg-white text-black font-bold text-sm">Post</button>
+      </div>
+    </div>
+  </div>
+  <div id="feed"></div>
+</div>
+<script>
+lucide.createIcons();
+let posts=[
+  {user:'Nexora', handle:'@nexora', time:'2h', text:'We just shipped 15 projects 10/10 — Plane, Linear, n8n, Figma, ChatGPT, Spotify, GitHub, Airbnb, Dribbble, TikTok. Hall of Fame is live on 127.0.0.1:8765 🔥', likes:342, reposts:89, views:'12k', img:'https://picsum.photos/seed/tw1/500/280'},
+  {user:'Layla', handle:'@layla', time:'4h', text:'The Linear clone hero is pixel-perfect. That issue preview with the agent terminal is chef’s kiss.', likes:128, reposts:21, views:'4.2k'},
+  {user:'Omar', handle:'@omar.codes', time:'6h', text:'n8n FLOW drag & drop is smoother than the original. Try connecting Manual → OpenAI → Slack.', likes:201, reposts:45, views:'7k'},
+];
+function render(){
+  const feed=document.getElementById('feed'); feed.innerHTML='';
+  posts.forEach((p,i)=>{
+    const d=document.createElement('div');
+    d.className='p-3 border-b border-white/10 hover:bg-white/[0.02]';
+    d.innerHTML=`
+      <div class="flex gap-3">
+        <img src="https://i.pravatar.cc/100?img=${14+i}" class="w-10 h-10 rounded-full">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 text-sm"><span class="font-bold">${p.user}</span><span class="text-white/50">${p.handle} • ${p.time}</span><span class="ml-auto">⋯</span></div>
+          <div class="text-[15px] leading-snug whitespace-pre-wrap">${p.text}</div>
+          ${p.img? `<img src="${p.img}" class="mt-2 rounded-2xl border border-white/10 w-full object-cover">` : ''}
+          <div class="flex justify-between mt-2 text-xs text-white/50 max-w-[400px]">
+            <button onclick="like(${i})" class="flex items-center gap-1.5 hover:text-pink-500">♡ ${p.likes}</button>
+            <button class="flex items-center gap-1.5 hover:text-emerald-500">↻ ${p.reposts}</button>
+            <button class="flex items-center gap-1.5">👁 ${p.views}</button>
+            <button class="flex items-center gap-1.5">↗ Share</button>
+          </div>
+        </div>
+      </div>
+    `;
+    feed.appendChild(d);
+  });
+}
+function like(i){ posts[i].likes++; render(); }
+function post(){
+  const t=document.getElementById('composer').value.trim(); if(!t) return;
+  posts.unshift({user:'You', handle:'@you', time:'now', text:t, likes:0, reposts:0, views:'0'});
+  document.getElementById('composer').value=''; render();
+}
+render();
+</script>
+</body>
+</html>

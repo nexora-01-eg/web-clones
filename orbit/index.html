@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT — Project OS. Linear × Plane Reimagined</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script>
+tailwind.config={
+  theme:{
+    extend:{
+      fontFamily:{ sans:['Inter','sans-serif'], mono:['JetBrains Mono','monospace'] },
+      colors:{
+        orbit:{ bg:'#0A0A0F', surface:'#111113', card:'#18181B', border:'#27272A', muted:'#71717A' },
+        violet:{ 500:'#7C3AED', 600:'#6D28D9' }
+      }
+    }
+  }
+}
+</script>
+<style>
+*{scrollbar-width:thin; scrollbar-color:#27272A transparent}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:#27272A;border-radius:999px}
+.glass{backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px)}
+.card-hover:hover{transform:translateY(-2px); box-shadow:0 12px 32px -12px rgba(124,58,237,.35), 0 0 0 1px rgba(124,58,237,.15)}
+.drag-ghost{opacity:.4; transform:rotate(2deg)}
+.drag-chosen{box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.shimmer{background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent); background-size:200% 100%; animation:shimmer 2s infinite}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.grid-dot{background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0); background-size:24px 24px}
+</style>
+</head>
+<body class="bg-[#08080A] text-zinc-100 font-sans antialiased overflow-hidden select-none">
+
+<!-- TOP BAR -->
+<div class="h-[44px] bg-[#0F0F10] border-b border-[#1F1F23] flex items-center px-3 gap-3 shrink-0">
+  <div class="flex items-center gap-2">
+    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center font-black text-[11px] tracking-widest">◯</div>
+    <span class="font-bold text-[14px] tracking-tight">ORBIT</span>
+    <span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-500 text-white font-mono">BETA</span>
+    <span class="hidden md:flex items-center gap-1.5 ml-3 text-xs text-zinc-500"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>All systems operational</span>
+  </div>
+  <div class="flex-1 flex justify-center">
+    <button id="cmdBtn" class="hidden md:flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[#1A1A1E] border border-[#27272A] text-xs text-zinc-400 hover:border-zinc-600 transition w-[380px] max-w-full">
+      <i data-lucide="search" class="w-3.5 h-3.5"></i>
+      <span class="flex-1 text-left">Search issues, docs, people...</span>
+      <span class="flex items-center gap-1 font-mono text-[10px] bg-[#27272A] px-1.5 py-0.5 rounded">⌘K</span>
+    </button>
+  </div>
+  <div class="flex items-center gap-2">
+    <button class="w-7 h-7 rounded-lg bg-[#1A1A1E] border border-[#27272A] grid place-items-center hover:bg-zinc-800"><i data-lucide="bell" class="w-3.5 h-3.5"></i></button>
+    <button class="w-7 h-7 rounded-lg bg-[#1A1A1E] border border-[#27272A] grid place-items-center hover:bg-zinc-800"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i></button>
+    <img src="https://i.pravatar.cc/100?img=12" class="w-7 h-7 rounded-lg object-cover ring-1 ring-white/10">
+  </div>
+</div>
+
+<div class="flex h-[calc(100vh-44px)]">
+  <!-- SIDEBAR -->
+  <aside class="w-[260px] hidden lg:flex flex-col bg-[#0F0F10] border-r border-[#1F1F23] shrink-0">
+    <div class="p-3">
+      <div class="flex items-center gap-2.5 px-2 py-2 rounded-xl bg-[#1A1A1E] border border-[#27272A]">
+        <img src="https://i.pravatar.cc/100?img=8" class="w-8 h-8 rounded-lg">
+        <div class="flex-1 min-w-0">
+          <div class="text-[13px] font-semibold leading-none">Nexora Studio</div>
+          <div class="text-[11px] text-zinc-500">12 members • Pro plan</div>
+        </div>
+        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-zinc-500"></i>
+      </div>
+    </div>
+
+    <div class="px-3 py-2">
+      <button class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg bg-violet-600 text-white text-[13px] font-medium shadow-lg shadow-violet-600/20">
+        <i data-lucide="plus" class="w-4 h-4"></i> New Issue
+        <span class="ml-auto font-mono text-[10px] bg-white/20 px-1.5 py-0.5 rounded">C</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-3 space-y-5 py-3">
+      <div>
+        <div class="text-[11px] font-semibold tracking-widest text-zinc-500 px-2 mb-2">MENU</div>
+        <a class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-[#1A1A1E] text-white text-[13px]"><i data-lucide="layout-dashboard" class="w-4 h-4 text-violet-400"></i> Dashboard <span class="ml-auto text-[11px] bg-violet-500 text-white px-1.5 py-0.5 rounded-full">24</span></a>
+        <a class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.04] text-[13px]"><i data-lucide="inbox" class="w-4 h-4"></i> Inbox <span class="ml-auto w-2 h-2 bg-red-500 rounded-full"></span></a>
+        <a class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.04] text-[13px]"><i data-lucide="layers" class="w-4 h-4"></i> My Issues</a>
+        <a class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.04] text-[13px]"><i data-lucide="calendar-days" class="w-4 h-4"></i> Roadmap</a>
+      </div>
+      <div>
+        <div class="flex items-center justify-between px-2 mb-2">
+          <span class="text-[11px] font-semibold tracking-widest text-zinc-500">PROJECTS</span>
+          <i data-lucide="plus" class="w-3.5 h-3.5 text-zinc-500 cursor-pointer"></i>
+        </div>
+        <div class="space-y-1">
+          <a class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-[13px]"><span class="w-2 h-2 rounded-full bg-violet-500"></span> ORBIT Core <span class="ml-auto text-zinc-500 text-xs">48</span></a>
+          <a class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-zinc-400 hover:bg-white/[0.04] text-[13px]"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Website Redesign</a>
+          <a class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-zinc-400 hover:bg-white/[0.04] text-[13px]"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Mobile App</a>
+          <a class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-zinc-400 hover:bg-white/[0.04] text-[13px]"><span class="w-2 h-2 rounded-full bg-sky-500"></span> API v2</a>
+        </div>
+      </div>
+      <div>
+        <div class="text-[11px] font-semibold tracking-widest text-zinc-500 px-2 mb-2">TEAM</div>
+        <div class="flex -space-x-1.5 px-2">
+          <img src="https://i.pravatar.cc/100?img=11" class="w-7 h-7 rounded-full ring-2 ring-[#0F0F10]">
+          <img src="https://i.pravatar.cc/100?img=14" class="w-7 h-7 rounded-full ring-2 ring-[#0F0F10]">
+          <img src="https://i.pravatar.cc/100?img=22" class="w-7 h-7 rounded-full ring-2 ring-[#0F0F10]">
+          <img src="https://i.pravatar.cc/100?img=33" class="w-7 h-7 rounded-full ring-2 ring-[#0F0F10]">
+          <div class="w-7 h-7 rounded-full bg-[#1A1A1E] border border-[#27272A] grid place-items-center text-[11px] font-mono ring-2 ring-[#0F0F10]">+8</div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-[#1F1F23]">
+      <div class="rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 p-3 text-white">
+        <div class="text-[12px] font-bold">Upgrade to Orbit Pro</div>
+        <div class="text-[11px] opacity-80 leading-tight mt-1">Unlimited issues, AI triage, and advanced analytics.</div>
+        <button class="mt-2 w-full py-1.5 rounded-lg bg-white text-violet-700 text-xs font-bold">Upgrade — $8/mo</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 flex flex-col min-w-0 bg-[#08080A] grid-dot">
+    <!-- PROJECT HEADER -->
+    <div class="h-[56px] flex items-center justify-between px-4 md:px-6 border-b border-[#1F1F23] bg-[#0A0A0F]/80 glass sticky top-0 z-10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 grid place-items-center text-white font-black">◐</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-[15px]">ORBIT Core</h1>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>Active Sprint</span>
+            <span class="text-xs text-zinc-500 font-mono">ORB-2026</span>
+          </div>
+          <div class="text-xs text-zinc-500 hidden sm:block">Build the project OS that replaces Linear, Jira & Notion — inspired by <span class="text-violet-400">makeplane/plane</span> • 57k ⭐</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="hidden md:flex items-center rounded-full bg-[#111113] border border-[#27272A] p-1">
+          <button data-view="board" class="viewBtn px-3 py-1.5 rounded-full bg-white text-zinc-900 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="kanban" class="w-3.5 h-3.5"></i> Board</button>
+          <button data-view="list" class="viewBtn px-3 py-1.5 rounded-full text-zinc-400 text-xs font-medium flex items-center gap-1.5"><i data-lucide="list" class="w-3.5 h-3.5"></i> List</button>
+          <button data-view="timeline" class="viewBtn px-3 py-1.5 rounded-full text-zinc-400 text-xs font-medium flex items-center gap-1.5"><i data-lucide="gantt-chart" class="w-3.5 h-3.5"></i> Timeline</button>
+        </div>
+        <button class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111113] border border-[#27272A] text-xs"><i data-lucide="share-2" class="w-3.5 h-3.5"></i> Share</button>
+        <button class="w-8 h-8 rounded-full bg-white text-black grid place-items-center"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 p-4">
+      <div class="rounded-2xl bg-[#111113] border border-[#1F1F23] p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-violet-500/15 grid place-items-center text-violet-400"><i data-lucide="target" class="w-4 h-4"></i></div>
+        <div><div class="text-xl font-bold leading-none">48</div><div class="text-[11px] text-zinc-500">Total issues</div></div>
+        <div class="ml-auto text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full">+6 today</div>
+      </div>
+      <div class="rounded-2xl bg-[#111113] border border-[#1F1F23] p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-orange-500/15 grid place-items-center text-orange-400"><i data-lucide="flame" class="w-4 h-4"></i></div>
+        <div><div class="text-xl font-bold leading-none">16</div><div class="text-[11px] text-zinc-500">In Progress</div></div>
+        <div class="ml-auto w-16 h-1.5 bg-[#27272A] rounded-full overflow-hidden"><div class="h-full w-[68%] bg-orange-500"></div></div>
+      </div>
+      <div class="rounded-2xl bg-[#111113] border border-[#1F1F23] p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 grid place-items-center text-emerald-400"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
+        <div><div class="text-xl font-bold leading-none">22</div><div class="text-[11px] text-zinc-500">Done</div></div>
+        <div class="ml-auto text-[11px] font-mono text-zinc-400">46% done</div>
+      </div>
+      <div class="rounded-2xl bg-[#111113] border border-[#1F1F23] p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-sky-500/15 grid place-items-center text-sky-400"><i data-lucide="zap" class="w-4 h-4"></i></div>
+        <div><div class="text-xl font-bold leading-none">94%</div><div class="text-[11px] text-zinc-500">Velocity</div></div>
+        <div class="ml-auto text-[11px] text-sky-400">↑ 12%</div>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="flex items-center gap-2 px-4 pb-3 flex-wrap">
+      <div class="flex items-center gap-2 text-xs">
+        <button class="px-2.5 py-1.5 rounded-full bg-white text-zinc-900 font-medium flex items-center gap-1"><i data-lucide="filter" class="w-3 h-3"></i> All</button>
+        <button class="px-2.5 py-1.5 rounded-full bg-[#111113] border border-[#27272A] text-zinc-400">My issues</button>
+        <button class="px-2.5 py-1.5 rounded-full bg-[#111113] border border-[#27272A] text-zinc-400">High priority</button>
+        <button class="px-2.5 py-1.5 rounded-full bg-[#111113] border border-[#27272A] text-zinc-400 flex items-center gap-1"><span class="w-2 h-2 bg-red-500 rounded-full"></span> Bug</button>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1 text-[11px] text-zinc-500"><i data-lucide="users" class="w-3 h-3"></i> 5 assignees</div>
+        <button onclick="addRandomIssue()" class="px-3 py-1.5 rounded-full bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i> New Issue</button>
+      </div>
+    </div>
+
+    <!-- BOARD -->
+    <div id="boardView" class="flex-1 overflow-x-auto overflow-y-hidden px-4 pb-4">
+      <div class="flex gap-4 h-full min-w-[1100px]">
+        <!-- COLUMNS -->
+        <div class="w-[300px] shrink-0 flex flex-col rounded-2xl bg-[#0F0F10] border border-[#1F1F23] overflow-hidden">
+          <div class="h-11 flex items-center justify-between px-3 border-b border-[#1F1F23] bg-[#111113]">
+            <div class="flex items-center gap-2 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-zinc-500"></span> Backlog <span class="bg-[#27272A] text-zinc-400 px-1.5 py-0.5 rounded-full text-[11px] font-mono" data-count="backlog">0</span></div>
+            <button onclick="addIssue('backlog')" class="w-6 h-6 grid place-items-center rounded-lg hover:bg-white/10"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div id="col-backlog" class="flex-1 overflow-y-auto p-2 space-y-2 bg-[#0A0A0F]"></div>
+        </div>
+
+        <div class="w-[300px] shrink-0 flex flex-col rounded-2xl bg-[#0F0F10] border border-[#1F1F23] overflow-hidden">
+          <div class="h-11 flex items-center justify-between px-3 border-b border-[#1F1F23] bg-[#111113]">
+            <div class="flex items-center gap-2 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Todo <span class="bg-sky-500 text-white px-1.5 py-0.5 rounded-full text-[11px] font-mono" data-count="todo">0</span></div>
+            <button onclick="addIssue('todo')" class="w-6 h-6 grid place-items-center rounded-lg hover:bg-white/10"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div id="col-todo" class="flex-1 overflow-y-auto p-2 space-y-2 bg-[#0A0A0F]"></div>
+        </div>
+
+        <div class="w-[300px] shrink-0 flex flex-col rounded-2xl bg-[#0F0F10] border border-[#1F1F23] overflow-hidden ring-1 ring-violet-500/20">
+          <div class="h-11 flex items-center justify-between px-3 border-b border-[#1F1F23] bg-gradient-to-r from-violet-600/15 to-transparent">
+            <div class="flex items-center gap-2 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span> In Progress <span class="bg-violet-600 text-white px-1.5 py-0.5 rounded-full text-[11px] font-mono" data-count="progress">0</span></div>
+            <span class="text-[10px] font-mono px-2 py-1 rounded-full bg-violet-500 text-white">ACTIVE</span>
+          </div>
+          <div id="col-progress" class="flex-1 overflow-y-auto p-2 space-y-2 bg-[#0A0A0F]"></div>
+        </div>
+
+        <div class="w-[300px] shrink-0 flex flex-col rounded-2xl bg-[#0F0F10] border border-[#1F1F23] overflow-hidden">
+          <div class="h-11 flex items-center justify-between px-3 border-b border-[#1F1F23] bg-[#111113]">
+            <div class="flex items-center gap-2 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Done <span class="bg-emerald-500 text-white px-1.5 py-0.5 rounded-full text-[11px] font-mono" data-count="done">0</span></div>
+            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>
+          </div>
+          <div id="col-done" class="flex-1 overflow-y-auto p-2 space-y-2 bg-[#0A0A0F]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST VIEW (hidden by default) -->
+    <div id="listView" class="hidden flex-1 overflow-auto px-4 pb-6">
+      <div class="rounded-2xl bg-[#0F0F10] border border-[#1F1F23] overflow-hidden">
+        <div class="grid grid-cols-[1fr_110px_110px_100px] text-[11px] font-semibold tracking-widest text-zinc-500 px-4 py-3 border-b border-[#1F1F23] bg-[#111113]">
+          <span>ISSUE</span><span>STATUS</span><span>PRIORITY</span><span>ASSIGNEE</span>
+        </div>
+        <div id="listBody" class="divide-y divide-[#1F1F23]"></div>
+      </div>
+    </div>
+
+    <!-- TIMELINE VIEW -->
+    <div id="timelineView" class="hidden flex-1 overflow-auto p-4">
+      <div class="rounded-2xl bg-[#0F0F10] border border-[#1F1F23] p-6">
+        <div class="flex items-center gap-2 mb-6"><i data-lucide="gantt-chart" class="w-5 h-5 text-violet-400"></i><h3 class="font-bold">Sprint Timeline — Sep 2026</h3><span class="ml-auto text-xs px-2 py-1 rounded-full bg-violet-500 text-white font-mono">2 weeks</span></div>
+        <div class="space-y-3" id="timelineBody"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- DETAIL SLIDEOVER -->
+  <aside id="detail" class="hidden w-[380px] shrink-0 bg-[#0F0F10] border-l border-[#1F1F23] flex-col overflow-hidden">
+    <div class="h-11 flex items-center justify-between px-4 border-b border-[#1F1F23]">
+      <span class="text-xs font-mono text-zinc-500" id="detailId">ORB-42</span>
+      <button onclick="closeDetail()" class="w-7 h-7 grid place-items-center rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <h2 id="detailTitle" class="text-[16px] font-bold leading-tight">Issue title</h2>
+      <div class="flex flex-wrap gap-1.5" id="detailTags"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl bg-[#111113] border border-[#1F1F23] p-3"><div class="text-[11px] text-zinc-500">Status</div><div id="detailStatus" class="text-sm font-medium mt-1">Todo</div></div>
+        <div class="rounded-xl bg-[#111113] border border-[#1F1F23] p-3"><div class="text-[11px] text-zinc-500">Priority</div><div id="detailPrio" class="text-sm font-medium mt-1">High</div></div>
+        <div class="rounded-xl bg-[#111113] border border-[#1F1F23] p-3"><div class="text-[11px] text-zinc-500">Assignee</div><div class="flex items-center gap-2 mt-1"><img id="detailAvatar" src="" class="w-6 h-6 rounded-full"><span id="detailAssignee" class="text-sm">—</span></div></div>
+        <div class="rounded-xl bg-[#111113] border border-[#1F1F23] p-3"><div class="text-[11px] text-zinc-500">Estimate</div><div class="text-sm mt-1">3 pts • 2d</div></div>
+      </div>
+      <div>
+        <div class="text-xs font-semibold text-zinc-400 mb-2">Description</div>
+        <p id="detailDesc" class="text-[13px] leading-relaxed text-zinc-300 bg-[#111113] border border-[#1F1F23] rounded-xl p-3"></p>
+      </div>
+      <div>
+        <div class="text-xs font-semibold text-zinc-400 mb-2">Activity</div>
+        <div class="space-y-2 text-xs">
+          <div class="flex gap-2"><img src="https://i.pravatar.cc/100?img=12" class="w-6 h-6 rounded-full"><div><span class="font-medium">You</span> moved to <span class="text-violet-400">In Progress</span> • 2m ago</div></div>
+          <div class="flex gap-2"><img src="https://i.pravatar.cc/100?img=14" class="w-6 h-6 rounded-full"><div><span class="font-medium">Sara</span> commented “Let’s ship this!” • 1h ago</div></div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button class="flex-1 py-2 rounded-xl bg-violet-600 text-white text-sm font-semibold">Save</button>
+        <button class="px-4 py-2 rounded-xl bg-[#1A1A1E] border border-[#27272A] text-sm">Archive</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div id="cmdPalette" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 grid place-items-center p-4">
+  <div class="w-full max-w-[560px] rounded-2xl bg-[#111113] border border-[#27272A] shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 px-4 py-3 border-b border-[#1F1F23]">
+      <i data-lucide="search" class="w-4 h-4 text-zinc-500"></i>
+      <input id="cmdInput" placeholder="Type a command or search..." class="flex-1 bg-transparent outline-none text-sm placeholder:text-zinc-500">
+      <span class="text-[11px] font-mono bg-[#1F1F23] px-1.5 py-1 rounded">ESC</span>
+    </div>
+    <div class="p-2 max-h-[320px] overflow-auto space-y-1 text-sm" id="cmdList">
+      <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Create new issue <span class="ml-auto text-xs text-zinc-500">C</span></button>
+      <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 flex items-center gap-2"><i data-lucide="kanban" class="w-4 h-4"></i> Go to Board</button>
+      <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 flex items-center gap-2"><i data-lucide="list" class="w-4 h-4"></i> Go to List</button>
+      <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 flex items-center gap-2"><i data-lucide="moon" class="w-4 h-4"></i> Toggle theme</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-white text-zinc-900 px-4 py-2 rounded-full text-xs font-semibold shadow-xl hidden">Moved ✓</div>
+
+<script>
+lucide.createIcons();
+
+// DATA - inspired by Plane issues
+const issues = [
+  {id:'ORB-101', title:'Design system — dark mode tokens & glass', status:'progress', prio:'high', prioLabel:'Urgent', color:'bg-red-500', assignee:'Layla', avatar:'https://i.pravatar.cc/100?img=5', tags:['Design','Tokens'], progress:68, comments:4, desc:'Ship the new dark mode token set with glassmorphism and violet accent. Must match Linear quality.'},
+  {id:'ORB-102', title:'Kanban drag & drop with optimistic updates', status:'progress', prio:'high', prioLabel:'High', color:'bg-orange-500', assignee:'Omar', avatar:'https://i.pravatar.cc/100?img=15', tags:['Frontend','DnD'], progress:45, comments:7, desc:'Use SortableJS + optimistic UI. Ghost + chosen states like Linear.'},
+  {id:'ORB-103', title:'Command palette (⌘K) — fuzzy search', status:'todo', prio:'med', prioLabel:'Medium', color:'bg-yellow-500', assignee:'Sara', avatar:'https://i.pravatar.cc/100?img=9', tags:['UX','Search'], progress:0, comments:2, desc:'Global palette for issues, docs, people. Like Plane & Linear.'},
+  {id:'ORB-104', title:'Realtime presence & cursor sharing', status:'backlog', prio:'low', prioLabel:'Low', color:'bg-zinc-500', assignee:'Khaled', avatar:'https://i.pravatar.cc/100?img=8', tags:['Realtime'], progress:0, comments:0, desc:'Show live avatars on cards being edited.'},
+  {id:'ORB-105', title:'Sprint analytics & burndown chart', status:'progress', prio:'med', prioLabel:'Medium', color:'bg-yellow-500', assignee:'Nour', avatar:'https://i.pravatar.cc/100?img=26', tags:['Analytics'], progress:30, comments:3, desc:'Velocity, burndown, cycle time. Build with canvas.'},
+  {id:'ORB-106', title:'Issue detail slide-over with activity', status:'todo', prio:'high', prioLabel:'High', color:'bg-orange-500', assignee:'Adam', avatar:'https://i.pravatar.cc/100?img=12', tags:['Detail'], progress:0, comments:5, desc:'Side panel with status, priority, assignee, comments.'},
+  {id:'ORB-107', title:'Import from Jira / Linear / CSV', status:'backlog', prio:'med', prioLabel:'Medium', color:'bg-yellow-500', assignee:'Layla', avatar:'https://i.pravatar.cc/100?img=5', tags:['Import'], progress:0, comments:1, desc:'One-click migration. Map fields, keep history.'},
+  {id:'ORB-108', title:'Docs — collaborative editor (Notion-like)', status:'backlog', prio:'high', prioLabel:'Urgent', color:'bg-red-500', assignee:'Omar', avatar:'https://i.pravatar.cc/100?img=15', tags:['Docs','Editor'], progress:0, comments:9, desc:'Block-based editor with slash commands.'},
+  {id:'ORB-109', title:'GitHub sync — link PRs to issues', status:'progress', prio:'high', prioLabel:'High', color:'bg-orange-500', assignee:'Sara', avatar:'https://i.pravatar.cc/100?img=9', tags:['GitHub'], progress:55, comments:6, desc:'Auto-close on PR merge, show branch status.'},
+  {id:'ORB-110', title:'Mobile responsive — bottom sheet', status:'done', prio:'low', prioLabel:'Low', color:'bg-zinc-500', assignee:'Khaled', avatar:'https://i.pravatar.cc/100?img=8', tags:['Mobile'], progress:100, comments:2, desc:'Perfect mobile board with swipe actions.'},
+  {id:'ORB-111', title:'Notifications & inbox (triage)', status:'done', prio:'med', prioLabel:'Medium', color:'bg-yellow-500', assignee:'Nour', avatar:'https://i.pravatar.cc/100?img=26', tags:['Inbox'], progress:100, comments:0, desc:'Inbox like Plane: triage, mute, subscribe.'},
+  {id:'ORB-112', title:'Custom workflows & automations', status:'todo', prio:'med', prioLabel:'Medium', color:'bg-yellow-500', assignee:'Adam', avatar:'https://i.pravatar.cc/100?img=12', tags:['Automation'], progress:0, comments:3, desc:'If status = Done → auto-archive after 7 days.'},
+  {id:'ORB-113', title:'Public roadmap sharing', status:'done', prio:'low', prioLabel:'Low', color:'bg-zinc-500', assignee:'Layla', avatar:'https://i.pravatar.cc/100?img=5', tags:['Roadmap'], progress:100, comments:4, desc:'Share read-only roadmap link.'},
+  {id:'ORB-114', title:'AI triage — auto-label & assign', status:'todo', prio:'high', prioLabel:'Urgent', color:'bg-red-500', assignee:'Omar', avatar:'https://i.pravatar.cc/100?img=15', tags:['AI'], progress:0, comments:8, desc:'LLM classifies incoming issues.'},
+];
+
+const cols = { backlog:'col-backlog', todo:'col-todo', progress:'col-progress', done:'col-done' };
+
+function cardHTML(iss){
+  const prioIcon = iss.prio==='high' ? '🔥' : iss.prio==='med' ? '●' : '○';
+  return `
+  <div data-id="${iss.id}" onclick="openDetail('${iss.id}')" class="group bg-[#18181B] border border-[#27272A] rounded-xl p-3 cursor-pointer card-hover transition-all">
+    <div class="flex items-start justify-between gap-2">
+      <span class="text-[11px] font-mono text-zinc-500">${iss.id}</span>
+      <span class="text-[11px] px-1.5 py-0.5 rounded-full border flex items-center gap-1 ${iss.prio==='high'?'bg-red-500/10 text-red-400 border-red-500/20':iss.prio==='med'?'bg-yellow-500/10 text-yellow-400 border-yellow-500/20':'bg-zinc-500/10 text-zinc-400 border-white/10'}">
+        <span class="w-1.5 h-1.5 rounded-full ${iss.color}"></span>${iss.prioLabel}
+      </span>
+    </div>
+    <h3 class="text-[13px] font-medium leading-snug mt-1.5 line-clamp-2">${iss.title}</h3>
+    <p class="text-[12px] text-zinc-500 line-clamp-2 mt-1 leading-relaxed">${iss.desc}</p>
+    <div class="flex flex-wrap gap-1 mt-2">
+      ${iss.tags.map(t=>`<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-[#27272A] border border-white/5 text-zinc-400">${t}</span>`).join('')}
+    </div>
+    ${iss.progress>0 && iss.progress<100 ? `<div class="mt-3 h-1.5 bg-[#27272A] rounded-full overflow-hidden"><div class="h-full bg-violet-500" style="width:${iss.progress}%"></div></div>`:''}
+    <div class="flex items-center justify-between mt-3">
+      <div class="flex items-center gap-1.5">
+        <img src="${iss.avatar}" class="w-5 h-5 rounded-full ring-1 ring-white/10">
+        <span class="text-[11px] text-zinc-400">${iss.assignee}</span>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] text-zinc-500">
+        <span class="flex items-center gap-1"><i data-lucide="message-circle" class="w-3 h-3"></i>${iss.comments}</span>
+        <span class="w-5 h-5 grid place-items-center rounded-lg bg-white/5 group-hover:bg-white group-hover:text-black transition"><i data-lucide="more-horizontal" class="w-3 h-3"></i></span>
+      </div>
+    </div>
+  </div>`
+}
+
+function render(){
+  Object.values(cols).forEach(id=>document.getElementById(id).innerHTML='');
+  document.getElementById('listBody').innerHTML='';
+  document.getElementById('timelineBody').innerHTML='';
+  const counts={backlog:0,todo:0,progress:0,done:0};
+  issues.forEach(iss=>{
+    counts[iss.status]++;
+    document.getElementById(cols[iss.status]).insertAdjacentHTML('beforeend', cardHTML(iss));
+    // list row
+    document.getElementById('listBody').insertAdjacentHTML('beforeend', `
+      <div onclick="openDetail('${iss.id}')" class="grid grid-cols-[1fr_110px_110px_100px] items-center px-4 py-3 hover:bg-white/[0.03] cursor-pointer">
+        <div class="flex items-center gap-2 min-w-0"><span class="text-[11px] font-mono text-zinc-500">${iss.id}</span><span class="text-[13px] truncate">${iss.title}</span></div>
+        <span class="text-xs capitalize px-2 py-1 rounded-full bg-[#1A1A1E] border border-[#27272A] w-fit">${iss.status}</span>
+        <span class="text-xs flex items-center gap-1"><span class="w-2 h-2 rounded-full ${iss.color}"></span>${iss.prioLabel}</span>
+        <span class="flex items-center gap-1.5 text-xs"><img src="${iss.avatar}" class="w-5 h-5 rounded-full">${iss.assignee}</span>
+      </div>`);
+    // timeline
+    document.getElementById('timelineBody').insertAdjacentHTML('beforeend', `
+      <div class="flex items-center gap-3">
+        <div class="w-24 text-[11px] font-mono text-zinc-500">${iss.id}</div>
+        <div class="flex-1 h-8 rounded-full bg-[#1A1A1E] border border-[#27272A] overflow-hidden relative">
+          <div class="absolute inset-y-1 rounded-full ${iss.status==='done'?'bg-emerald-500':iss.status==='progress'?'bg-violet-500':iss.status==='todo'?'bg-sky-500':'bg-zinc-600'}" style="left:${Math.random()*40}%; width:${30+Math.random()*40}%"></div>
+        </div>
+        <div class="w-32 text-xs truncate hidden sm:block">${iss.title}</div>
+      </div>`);
+  });
+  Object.entries(counts).forEach(([k,v])=>{ const el=document.querySelector(`[data-count="${k}"]`); if(el) el.textContent=v; });
+  lucide.createIcons();
+  bindSortable();
+}
+
+function bindSortable(){
+  Object.entries(cols).forEach(([status, id])=>{
+    const el=document.getElementById(id);
+    if(el._sortable) el._sortable.destroy();
+    el._sortable = Sortable.create(el,{
+      group:'board',
+      animation:150,
+      ghostClass:'drag-ghost',
+      chosenClass:'drag-chosen',
+      onEnd:(e)=>{
+        const issueId=e.item.dataset.id;
+        const newStatus=Object.keys(cols).find(k=>cols[k]===e.to.id);
+        const iss=issues.find(x=>x.id===issueId);
+        if(iss && newStatus){ iss.status=newStatus; if(newStatus==='done') iss.progress=100; showToast(`Moved ${iss.id} → ${newStatus}`); render(); }
+      }
+    });
+  });
+}
+
+function openDetail(id){
+  const iss=issues.find(x=>x.id===id);
+  if(!iss) return;
+  document.getElementById('detail').classList.remove('hidden');
+  document.getElementById('detail').classList.add('flex');
+  document.getElementById('detailId').textContent=iss.id;
+  document.getElementById('detailTitle').textContent=iss.title;
+  document.getElementById('detailDesc').textContent=iss.desc;
+  document.getElementById('detailStatus').textContent=iss.status;
+  document.getElementById('detailPrio').textContent=iss.prioLabel;
+  document.getElementById('detailAssignee').textContent=iss.assignee;
+  document.getElementById('detailAvatar').src=iss.avatar;
+  document.getElementById('detailTags').innerHTML=iss.tags.map(t=>`<span class="text-xs px-2 py-1 rounded-full bg-[#1A1A1E] border border-[#27272A]">${t}</span>`).join('');
+}
+function closeDetail(){ document.getElementById('detail').classList.add('hidden'); document.getElementById('detail').classList.remove('flex'); }
+
+let counter=115;
+function addIssue(status){
+  const titles=['Polish empty states','Add keyboard nav (j/k)','Write onboarding tour','Fix drag on mobile','AI generate sub-tasks','Add Figma embed'];
+  const t=titles[Math.floor(Math.random()*titles.length)];
+  issues.unshift({id:`ORB-${counter++}`, title:t, status, prio:'med', prioLabel:'Medium', color:'bg-yellow-500', assignee:'You', avatar:'https://i.pravatar.cc/100?img=12', tags:['New'], progress:0, comments:0, desc:'New issue created from board. Click to edit details, add description and assign.'});
+  render(); showToast('Issue created ✓');
+}
+function addRandomIssue(){ addIssue(['backlog','todo','progress'][Math.floor(Math.random()*3)]); }
+
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden');
+  setTimeout(()=>t.classList.add('hidden'),1800);
+}
+
+// view switching
+document.querySelectorAll('.viewBtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.viewBtn').forEach(x=>{ x.className='viewBtn px-3 py-1.5 rounded-full text-zinc-400 text-xs font-medium flex items-center gap-1.5'; });
+    b.className='viewBtn px-3 py-1.5 rounded-full bg-white text-zinc-900 text-xs font-semibold flex items-center gap-1.5';
+    const v=b.dataset.view;
+    document.getElementById('boardView').classList.toggle('hidden', v!=='board');
+    document.getElementById('listView').classList.toggle('hidden', v!=='list');
+    document.getElementById('timelineView').classList.toggle('hidden', v!=='timeline');
+    lucide.createIcons();
+  });
+});
+
+// command palette
+const palette=document.getElementById('cmdPalette');
+document.getElementById('cmdBtn').addEventListener('click',()=>{ palette.classList.remove('hidden'); document.getElementById('cmdInput').focus(); });
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); palette.classList.toggle('hidden'); }
+  if(e.key==='Escape') palette.classList.add('hidden');
+  if(e.key.toLowerCase()==='c' && !e.metaKey && !e.ctrlKey && document.activeElement.tagName!=='INPUT'){ addRandomIssue(); }
+});
+palette.addEventListener('click',e=>{ if(e.target===palette) palette.classList.add('hidden'); });
+
+render();
+</script>
+</body>
+</html>

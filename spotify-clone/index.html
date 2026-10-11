@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MH5 VAULT — الخزنة | 411 تراك خام</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<!-- Arsenal Fonts: Clash Display + Satoshi from D:\Arsenal -->
+<style>
+@font-face{font-family:'ClashDisplay';src:url('arsenal/01_Fonts/Fontshare/clash-display/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'ClashDisplay';src:url('arsenal/01_Fonts/Fontshare/clash-display/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('arsenal/01_Fonts/Fontshare/satoshi/Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<style>
+*{scrollbar-width:thin;scrollbar-color:#d4a843 #111}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:#d4a843;border-radius:99px}
+::-webkit-scrollbar-track{background:#111}
+body{font-family:Cairo,sans-serif;background:#060606;color:#fff;overflow:hidden}
+.mono{font-family:JetBrains Mono,monospace}
+.grotesk{font-family:Space Grotesk,sans-serif}
+.clash{font-family:'ClashDisplay',Space Grotesk,sans-serif;letter-spacing:-0.02em}
+.satoshi{font-family:'Satoshi',Inter,sans-serif}
+.vault-bg{background:#060606;position:relative}
+.vault-bg:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 15% 20%, rgba(212,168,67,0.08), transparent 40%),
+  radial-gradient(circle at 85% 80%, rgba(220,38,38,0.06), transparent 40%),
+  repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 2px);
+  pointer-events:none}
+.noise{position:relative}
+.noise:after{content:"";position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");pointer-events:none}
+.gold{color:#d4a843}
+.gold-bg{background:#d4a843}
+.gold-border{border-color:#d4a843}
+.shimmer{position:relative;overflow:hidden}
+.shimmer:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transform:translateX(-100%);animation:shimmer 2.8s infinite}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+.vinyl{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at center, #111 0 14%, #1a1a1a 14% 16%, #0a0a0a 16% 28%, #1a1a1a 28% 30%, #0a0a0a 30% 42%, #222 42% 44%, #000 44% 100%);border:4px solid #222;position:relative;box-shadow:0 10px 40px rgba(0,0,0,0.8), inset 0 0 30px rgba(212,168,67,0.15)}
+.vinyl:before{content:"";position:absolute;inset:36%;border-radius:50%;background:#d4a843;border:3px solid #000}
+.vinyl.spin{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cassette{border:2px solid #222;background:#0f0f0f;position:relative;overflow:hidden}
+.cassette:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#d4a843}
+.cassette:after{content:"";position:absolute;inset:0;opacity:0.06;background-image:url('arsenal/08_3D_Assets/ambientCG/Concrete034_1K/Concrete034_1K-JPG_Color.jpg');background-size:cover;mix-blend-mode:overlay;pointer-events:none}
+.card-hover:hover{border-color:#d4a843;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.video-bg{position:absolute;inset:0;object-fit:cover;opacity:0.18;pointer-events:none;mix-blend-mode:screen}
+.video-smoke{position:absolute;inset:0;object-fit:cover;opacity:0.12;pointer-events:none;mix-blend-mode:lighten}
+.eq{display:flex;align-items:end;gap:2px;height:14px}
+.eq span{width:3px;background:#d4a843;display:block;animation:eq 0.6s infinite alternate}
+.eq span:nth-child(2){animation-delay:0.15s;height:8px}
+.eq span:nth-child(3){animation-delay:0.3s;height:12px}
+@keyframes eq{to{height:3px}}
+</style>
+</head>
+<body class="vault-bg">
+<!-- HEADER — Arsenal gold particles video bg -->
+<header class="h-[64px] flex items-center gap-3 px-3 md:px-5 border-b border-white/10 bg-[#0a0a0a]/90 backdrop-blur sticky top-0 z-30 overflow-hidden">
+  <video class="video-bg" autoplay loop muted playsinline poster="" src="arsenal/05_VideoAssets/Stock-Footage/nexora-gold-particles.mp4"></video>
+  <video class="video-bg" style="opacity:0.06;mix-blend-mode:overlay" autoplay loop muted playsinline src="arsenal/05_VideoAssets/Stock-Footage/cinematic-gradient-wave.mp4"></video>
+  <div class="flex items-center gap-3 relative z-10">
+    <div class="w-10 h-10 gold-bg text-black grid place-items-center font-black text-[18px] leading-none clash" style="clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%)">MH</div>
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="font-black tracking-[0.2em] text-[15px] gold clash">MH5 VAULT</span>
+        <span class="text-[10px] px-1.5 py-0.5 border border-[#d4a843] text-[#d4a843] mono">الخزنة</span>
+        <span class="hidden md:inline text-[10px] bg-white text-black px-2 py-0.5 rounded-full font-bold mono">411 TRKS • 2.3GB • ARSENAL</span>
+      </div>
+      <div class="text-[11px] text-white/40 mono -mt-1 hidden md:block">D:\Arsenal • Nexora Gold Particles • Clash Display</div>
+    </div>
+  </div>
+
+  <div class="flex-1 max-w-[560px] mx-3 hidden md:flex items-center gap-2 relative z-10">
+    <div class="flex-1 relative">
+      <i data-lucide="search" class="w-4 h-4 absolute right-3 top-3 text-white/30"></i>
+      <input id="q" placeholder="دور في الخزنة — اكتب فنان، تراك، أو كلمة شارع..." class="w-full bg-[#111]/80 backdrop-blur border border-white/10 rounded-none pr-10 pl-3 py-2.5 text-sm outline-none focus:border-[#d4a843] placeholder:text-white/25">
+    </div>
+    <button onclick="toggleView()" id="viewBtn" class="w-11 h-11 bg-white text-black grid place-items-center hover:gold-bg transition"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
+  </div>
+
+  <div class="mr-auto flex items-center gap-2 relative z-10">
+    <div class="hidden lg:flex items-center gap-1.5 text-[11px] mono border border-white/10 px-2.5 py-1.5 bg-[#111]/80 backdrop-blur">
+      <span class="w-2 h-2 gold-bg rounded-full animate-pulse"></span> ARSENAL LIVE
+    </div>
+    <button onclick="openStats()" class="w-10 h-10 border border-white/10 bg-[#111] grid place-items-center hover:border-[#d4a843]"><i data-lucide="bar-chart-3" class="w-4 h-4 gold"></i></button>
+    <img src="https://i.pravatar.cc/100?img=68" class="w-10 h-10 border-2 border-[#d4a843] object-cover">
+  </div>
+</header>
+
+<!-- MOBILE SEARCH -->
+<div class="md:hidden px-3 py-2 border-b border-white/5 bg-[#0a0a0a]">
+  <div class="relative">
+    <i data-lucide="search" class="w-4 h-4 absolute right-3 top-3 text-white/30"></i>
+    <input id="qm" placeholder="دور في 411 تراك..." class="w-full bg-[#111] border border-white/10 pr-10 pl-3 py-2.5 text-sm outline-none focus:border-[#d4a843]">
+  </div>
+</div>
+
+<div class="flex h-[calc(100vh-64px)]">
+  <!-- SIDEBAR -->
+  <aside class="hidden lg:flex w-[300px] flex-col border-l border-white/10 bg-[#0a0a0a] shrink-0">
+    <div class="p-3 space-y-3 overflow-auto flex-1">
+      <!-- Mood / Filter -->
+      <div class="cassette p-3">
+        <div class="text-[11px] mono text-white/40 tracking-widest flex items-center justify-between">المزاج <span class="gold text-[10px]">MOOD FILTER</span></div>
+        <div class="grid grid-cols-2 gap-1.5 mt-2">
+          <button onclick="setMood('all')" data-mood="all" class="mood-btn active bg-[#d4a843] text-black font-black text-xs py-2 border border-[#d4a843]">الكل 411</button>
+          <button onclick="setMood('street')" data-mood="street" class="mood-btn bg-[#111] border border-white/10 text-xs py-2 hover:border-[#d4a843]">شارع 🔥</button>
+          <button onclick="setMood('night')" data-mood="night" class="mood-btn bg-[#111] border border-white/10 text-xs py-2 hover:border-[#d4a843]">ليلي 🌙</button>
+          <button onclick="setMood('chill')" data-mood="chill" class="mood-btn bg-[#111] border border-white/10 text-xs py-2 hover:border-[#d4a843]">رايق ☁️</button>
+          <button onclick="setMood('heavy')" data-mood="heavy" class="mood-btn bg-[#111] border border-white/10 text-xs py-2 hover:border-[#d4a843]">تقيل 💣</button>
+          <button onclick="setMood('fav')" data-mood="fav" class="mood-btn bg-[#111] border border-white/10 text-xs py-2 hover:border-red-500">المفضلة ♥ <span id="favCount" class="mono">0</span></button>
+        </div>
+        <div class="mt-2 flex gap-1.5">
+          <button onclick="shuffleAll()" class="flex-1 gold-bg text-black font-black text-xs py-2 flex items-center justify-center gap-1"><i data-lucide="shuffle" class="w-3 h-3"></i> عشوائي</button>
+          <button onclick="playNextQueue()" class="flex-1 bg-white text-black font-bold text-xs py-2">Queue ▶</button>
+        </div>
+      </div>
+
+      <!-- Artist Cloud -->
+      <div class="bg-[#111] border border-white/10 p-3">
+        <div class="text-[11px] mono text-white/40 flex items-center justify-between">أكتر فنانين في الخزنة <i data-lucide="mic-2" class="w-3 h-3"></i></div>
+        <div id="artistCloud" class="flex flex-wrap gap-1.5 mt-2"></div>
+        <button onclick="setMood('all');document.getElementById('q').value='';render()" class="mt-2 text-[11px] text-[#d4a843] underline">إظهار الكل</button>
+      </div>
+
+      <!-- Stats mini -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <div class="bg-[#111] border border-white/10 p-2 text-center">
+          <div class="text-[10px] mono text-white/40">تراكات</div><div class="font-black text-lg gold">411</div>
+        </div>
+        <div class="bg-[#111] border border-white/10 p-2 text-center">
+          <div class="text-[10px] mono text-white/40">M4A</div><div class="font-black text-lg">98</div>
+        </div>
+        <div class="bg-[#111] border border-white/10 p-2 text-center">
+          <div class="text-[10px] mono text-white/40">كلمات</div><div class="font-black text-lg">88</div>
+        </div>
+      </div>
+
+      <!-- ARSENAL 3D BoomBox — glTF from D:\Arsenal\10_MotionDesign\gltf-assets -->
+      <div class="bg-[#111] border border-white/10 p-2 overflow-hidden relative">
+        <div class="absolute inset-0 opacity-20"><video autoplay loop muted playsinline class="w-full h-full object-cover" src="arsenal/05_VideoAssets/Stock-Footage/dark-smoke-bg.mp4"></video></div>
+        <div class="relative z-10">
+          <div class="text-[11px] mono text-white/60 flex items-center justify-between">BOOMBOX 3D <span class="text-[9px] border border-[#d4a843] text-[#d4a843] px-1">gltf-assets</span></div>
+          <canvas id="boomboxCanvas" width="276" height="160" class="w-full h-[160px] bg-[#0a0a0a] border border-white/10 mt-2 cursor-grab"></canvas>
+          <div class="flex items-center justify-between mt-1.5">
+            <span class="mono text-[10px] text-white/30">Khronos BoomBox • Three.js</span>
+            <span id="boomStatus" class="mono text-[10px] gold">loading…</span>
+          </div>
+          <div class="mono text-[9px] text-white/20 mt-1 leading-tight">اسحب لتدوير • اسكرول لزوم • يهتز مع البيس</div>
+        </div>
+      </div>
+
+      <!-- ARSENAL Lottie — equalizer -->
+      <div class="bg-[#0f0f0f] border border-white/10 p-2 flex items-center gap-2">
+        <dotlottie-player id="lottieEq" src="arsenal/lottie/loading.lottie" background="transparent" speed="1" style="width:36px;height:36px" loop autoplay></dotlottie-player>
+        <div class="flex-1">
+          <div class="mono text-[11px] font-bold">LOTTIE EQ</div><div class="mono text-[10px] text-white/30">lottie/loading.lottie • dotLottie</div>
+        </div>
+        <div id="lottieWave" class="w-20 h-8 border border-white/10 bg-[#111]"></div>
+      </div>
+
+      <!-- Queue -->
+      <div class="bg-[#111] border border-white/10 p-3">
+        <div class="text-[11px] mono text-white/40 flex items-center justify-between">الطابور <button onclick="clearQueue()" class="text-[10px] text-white/30 hover:text-white">مسح</button></div>
+        <div id="queueList" class="mt-2 space-y-1 max-h-[160px] overflow-auto text-xs"></div>
+        <div id="historyList" class="mt-3 pt-3 border-t border-white/5">
+          <div class="text-[10px] mono text-white/30">السجل الأخير</div>
+          <div id="history" class="mt-1 space-y-1 max-h-[120px] overflow-auto"></div>
+        </div>
+      </div>
+
+      <div class="text-[10px] mono text-white/20 leading-relaxed border border-dashed border-white/10 p-2">
+        Vault v1 — غير سبوتيفاي. خزنة خام. كل ملف من D:\MH5 مباشر. مفيش ستريمنج، مفيش اقتراحات. انت الـ DJ.
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 flex flex-col min-w-0 bg-[#060606] relative overflow-hidden">
+    <!-- Arsenal wave thin bar -->
+    <video autoplay loop muted playsinline class="absolute top-0 inset-x-0 h-[2px] w-full object-cover opacity-40" src="arsenal/05_VideoAssets/Stock-Footage/cinematic-gradient-wave.mp4"></video>
+    <!-- Sticky meta -->
+    <div class="sticky top-0 z-20 bg-[#060606]/90 backdrop-blur border-b border-white/10 px-3 md:px-5 py-3 flex flex-wrap items-center gap-2 md:gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 gold-bg text-black grid place-items-center font-black">◉</span>
+        <div>
+          <div class="font-black text-sm leading-none">الخزنة المفتوحة</div>
+          <div class="text-[11px] mono text-white/40"><span id="shownCount">411</span> / 411 • <span id="moodLabel">الكل</span> • <span id="searchLabel">بدون بحث</span></div>
+        </div>
+      </div>
+      <div class="mr-auto flex items-center gap-1.5">
+        <span class="hidden md:inline text-[11px] mono text-white/30">عرض:</span>
+        <button onclick="setView('grid')" id="btn-grid" class="px-3 py-1.5 text-xs font-bold bg-[#d4a843] text-black">شبكة</button>
+        <button onclick="setView('list')" id="btn-list" class="px-3 py-1.5 text-xs font-bold bg-[#111] border border-white/10">قائمة</button>
+        <button onclick="setView('tape')" id="btn-tape" class="px-3 py-1.5 text-xs font-bold bg-[#111] border border-white/10 hidden md:block">شرائط</button>
+        <select id="sort" onchange="render()" class="bg-[#111] border border-white/10 text-xs px-2 py-1.5 outline-none ml-2">
+          <option value="name">الاسم A-Z</option>
+          <option value="artist">الفنان</option>
+          <option value="recent">الأحدث</option>
+          <option value="shuffle">عشوائي</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="tracksWrap" class="flex-1 overflow-auto p-3 md:p-4">
+      <div id="tracks" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      <div id="empty" class="hidden text-center py-20">
+        <div class="inline-block border-2 border-dashed border-white/10 p-8">
+          <div class="text-2xl">∅</div><div class="mono text-sm text-white/40 mt-2">مفيش نتائج — جرب كلمة تانية أو غيّر المزاج</div>
+          <button onclick="setMood('all');document.getElementById('q').value='';document.getElementById('qm').value='';render()" class="mt-3 gold-bg text-black px-4 py-1.5 text-xs font-black">إظهار الكل</button>
+        </div>
+      </div>
+      <div class="h-28"></div>
+    </div>
+  </main>
+</div>
+
+<!-- PLAYER BAR — Brutalist + Arsenal wave accent -->
+<div id="playerBar" class="fixed bottom-0 inset-x-0 z-40 bg-[#0a0a0a] border-t-2 border-[#d4a843] flex flex-col overflow-hidden">
+  <video autoplay loop muted playsinline class="absolute inset-x-0 top-0 h-full w-full object-cover opacity-[0.04] pointer-events-none" src="arsenal/05_VideoAssets/Stock-Footage/cinematic-gradient-wave.mp4"></video>
+  <div class="h-1 bg-[#111] w-full"><div id="progressFill" class="h-full gold-bg" style="width:0%"></div></div>
+  <div class="flex items-center gap-3 px-3 py-3">
+    <div class="hidden md:flex items-center gap-3 min-w-0 w-[300px]">
+      <div id="vinylMini" class="w-12 h-12 rounded-full shrink-0 relative overflow-hidden" style="background:radial-gradient(circle at center, #111 0 18%, #1a1a1a 18% 20%, #0a0a0a 20% 32%, #222 32% 34%, #000 34% 100%);border:2px solid #222;">
+        <div class="absolute inset-[32%] rounded-full gold-bg border-2 border-black z-10"></div>
+        <dotlottie-player src="arsenal/lottie/simple ai pulse.lottie" background="transparent" speed="1.2" style="width:48px;height:48px;position:absolute;inset:-2px;opacity:0.35" loop autoplay></dotlottie-player>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div id="nowTitle" class="font-bold text-sm truncate satoshi">اختار تراك من الخزنة</div>
+        <div id="nowArtist" class="text-xs text-white/50 truncate mono">411 تراك جاهز • دوس play أو دبل كليك</div>
+      </div>
+      <button onclick="toggleFavCurrent()" id="favBtn" class="w-8 h-8 border border-white/10 grid place-items-center hover:border-red-500"><i data-lucide="heart" class="w-4 h-4"></i></button>
+    </div>
+
+    <!-- mobile now -->
+    <div class="md:hidden min-w-0 flex-1">
+      <div id="nowTitleM" class="font-bold text-sm truncate">اختار تراك</div>
+      <div id="nowArtistM" class="text-xs text-white/50 truncate mono">411 تراك</div>
+    </div>
+
+    <div class="flex-1 max-w-[520px] mx-auto flex flex-col gap-1 hidden md:flex">
+      <div class="flex items-center justify-center gap-1">
+        <button onclick="toggleShuffle()" id="shuffleBtn" class="w-8 h-8 grid place-items-center border border-transparent hover:border-white/10"><i data-lucide="shuffle" class="w-4 h-4"></i></button>
+        <button onclick="prev()" class="w-9 h-9 bg-white text-black grid place-items-center hover:gold-bg"><i data-lucide="skip-back" class="w-4 h-4 fill-black"></i></button>
+        <button onclick="togglePlay()" id="playBtn" class="w-11 h-11 gold-bg text-black grid place-items-center hover:bg-white"><i data-lucide="play" class="w-5 h-5 fill-black ml-0.5"></i></button>
+        <button onclick="next()" class="w-9 h-9 bg-white text-black grid place-items-center hover:gold-bg"><i data-lucide="skip-forward" class="w-4 h-4 fill-black"></i></button>
+        <button onclick="toggleRepeat()" id="repeatBtn" class="w-8 h-8 grid place-items-center border border-transparent hover:border-white/10"><i data-lucide="repeat" class="w-4 h-4"></i></button>
+        <button onclick="toggleExpand()" class="w-8 h-8 border border-white/10 grid place-items-center ml-2"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="cur" class="mono text-[11px] text-white/50 w-10 text-left">0:00</span>
+        <input id="seek" type="range" min="0" max="100" value="0" class="flex-1 accent-[#d4a843] h-1">
+        <span id="dur" class="mono text-[11px] text-white/50 w-10">--:--</span>
+        <canvas id="wave" width="80" height="18" class="hidden md:block border border-white/5 bg-[#111]"></canvas>
+        <i data-lucide="volume-2" class="w-4 h-4 text-white/40 ml-1"></i>
+        <input id="vol" type="range" min="0" max="100" value="80" class="w-20 accent-[#d4a843] h-1 hidden lg:block">
+      </div>
+    </div>
+
+    <!-- mobile controls -->
+    <div class="flex md:hidden items-center gap-1.5">
+      <button onclick="prev()" class="w-9 h-9 bg-white text-black grid place-items-center"><i data-lucide="skip-back" class="w-4 h-4 fill-black"></i></button>
+      <button onclick="togglePlay()" id="playBtnM" class="w-11 h-11 gold-bg text-black grid place-items-center"><i data-lucide="play" class="w-5 h-5 fill-black"></i></button>
+      <button onclick="next()" class="w-9 h-9 bg-white text-black grid place-items-center"><i data-lucide="skip-forward" class="w-4 h-4 fill-black"></i></button>
+    </div>
+
+    <div class="hidden xl:flex items-center gap-2 w-[160px] justify-end">
+      <span class="text-[10px] mono text-white/30">JKL • Space • ←→</span>
+      <button onclick="toggleExpand()" class="px-2 py-1.5 bg-[#111] border border-white/10 text-xs mono">VAULT VIEW</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPANDED VAULT VIEW — Arsenal smoke + gold particles -->
+<div id="vaultView" class="fixed inset-0 z-50 bg-[#060606] hidden flex-col">
+  <div class="h-[56px] flex items-center px-5 border-b border-white/10 bg-[#0a0a0a] relative overflow-hidden">
+    <video class="video-smoke opacity-20" autoplay loop muted playsinline src="arsenal/05_VideoAssets/Stock-Footage/dark-smoke-bg.mp4"></video>
+    <span class="font-black tracking-widest gold clash relative z-10">VAULT VIEW</span><span class="mono text-xs text-white/30 mr-3 relative z-10">Expanded Player • Arsenal Dark Smoke</span>
+    <button onclick="toggleExpand()" class="mr-auto w-9 h-9 bg-white text-black grid place-items-center relative z-10"><i data-lucide="x" class="w-4 h-4"></i></button>
+  </div>
+  <div class="flex-1 grid md:grid-cols-2 gap-0 overflow-auto">
+    <div class="p-6 md:p-10 flex flex-col items-center justify-center border-l border-white/5 bg-[#0a0a0a] noise relative overflow-hidden">
+      <video class="absolute inset-0 w-full h-full object-cover opacity-[0.12] mix-blend-screen pointer-events-none" autoplay loop muted playsinline src="arsenal/05_VideoAssets/Stock-Footage/nexora-gold-particles.mp4"></video>
+      <video class="absolute inset-0 w-full h-full object-cover opacity-[0.08] mix-blend-lighten pointer-events-none" autoplay loop muted playsinline src="arsenal/05_VideoAssets/Stock-Footage/dark-smoke-bg.mp4"></video>
+      <div id="vinylBig" class="vinyl relative z-10"></div>
+      <h2 id="expTitle" class="mt-6 text-2xl font-black text-center leading-tight clash relative z-10">—</h2>
+      <div id="expArtist" class="mono text-sm text-[#d4a843] mt-1 relative z-10">—</div>
+      <div class="eq mt-4" id="eq"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="flex items-center gap-2 mt-6">
+        <button onclick="prev()" class="w-12 h-12 bg-white text-black grid place-items-center"><i data-lucide="skip-back" class="w-5 h-5 fill-black"></i></button>
+        <button onclick="togglePlay()" id="expPlay" class="w-16 h-16 gold-bg text-black grid place-items-center"><i data-lucide="play" class="w-7 h-7 fill-black ml-1"></i></button>
+        <button onclick="next()" class="w-12 h-12 bg-white text-black grid place-items-center"><i data-lucide="skip-forward" class="w-5 h-5 fill-black"></i></button>
+      </div>
+      <div class="mt-6 w-full max-w-[420px]">
+        <div class="flex items-center gap-2 mono text-xs text-white/50"><span id="expCur">0:00</span><div class="flex-1 h-1 bg-white/10"><div id="expFill" class="h-full gold-bg" style="width:0%"></div></div><span id="expDur">--:--</span></div>
+        <canvas id="waveBig" width="420" height="80" class="mt-3 w-full border border-white/5 bg-[#111]"></canvas>
+      </div>
+    </div>
+    <div class="p-5 md:p-6 flex flex-col min-h-[50vh]">
+      <div class="flex items-center gap-2 border-b border-white/10 pb-3">
+        <span class="gold-bg text-black px-2 py-1 text-xs font-black">كلمات الأغنية</span>
+        <span class="text-xs mono text-white/30">LRC • 88 ملف</span>
+        <button onclick="document.getElementById('lyricsBox').scrollTop=0" class="mr-auto text-xs border border-white/10 px-2 py-1">فوق ↑</button>
+      </div>
+      <div id="lyricsBox" class="flex-1 overflow-auto mt-3 p-4 bg-[#111] border border-white/10 mono text-sm leading-7 max-h-[40vh] md:max-h-none">اختر تراك فيه ملف LRC لعرض الكلمات متزامنة...</div>
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <button onclick="toggleFavCurrent()" class="border border-white/10 py-2 text-sm hover:border-[#d4a843] flex items-center justify-center gap-1"><i data-lucide="heart" class="w-4 h-4"></i> مفضلة</button>
+        <button onclick="addToQueueCurrent()" class="gold-bg text-black font-bold py-2 text-sm flex items-center justify-center gap-1"><i data-lucide="list-plus" class="w-4 h-4"></i> أضف للطابور</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+
+<script>
+lucide.createIcons();
+const audio=document.getElementById('audio');
+let all=[], filtered=[], view='grid', mood='all', playing=-1, isPlaying=false, shuffle=false, repeat=false, queue=[], history=[], favs=JSON.parse(localStorage.getItem('mh5_favs')||'[]'), lyrTimer=null, lrcLines=[];
+
+function moodFor(t){
+  const a=(t.artist||'').toLowerCase(), title=(t.title||'').toLowerCase(), file=(t.file||'').toLowerCase();
+  const s=[a,title,file].join(' ');
+  if(['abyusif','pablo','moussa','wegz','husayn','flex','ane','shan','joker','abu'].some(k=>s.includes(k))) return 'street';
+  if(['adem','kassar','lege','hasan','maddiy','bi gsam','bigsam','ghalia','khaled','assala'].some(k=>s.includes(k))) return 'night';
+  if(['adele','lana','billie','ed sheer','alan','dua','camila','glass','eminem','future','gunna'].some(k=>s.includes(k))) return 'heavy';
+  return 'chill';
+}
+function escapeH(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+
+async function load(){
+  const r=await fetch('tracks.json'); all=await r.json();
+  // attach mood
+  all.forEach(t=>t._mood=moodFor(t));
+  filtered=[...all];
+  buildArtists();
+  restoreQueue();
+  render();
+  initAudio();
+  // waveform via Web Audio
+  setupWave();
+}
+function buildArtists(){
+  const cnt={}; all.forEach(t=>{ const a=t.artist||'Unknown'; cnt[a]=(cnt[a]||0)+1; });
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  const el=document.getElementById('artistCloud');
+  el.innerHTML=top.map(([a,n])=>`<button onclick="filterArtist('${escapeH(a).replaceAll("'","\\'")}')" class="px-2 py-1 bg-[#0f0f0f] border border-white/10 text-[11px] hover:border-[#d4a843] hover:text-[#d4a843]">${escapeH(a)} <span class="mono text-white/30">${n}</span></button>`).join('');
+  lucide.createIcons();
+}
+function filterArtist(a){ document.getElementById('q').value=a; document.getElementById('qm').value=a; render(); }
+
+function setMood(m){
+  mood=m;
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('bg-[#d4a843]','text-black','border-[#d4a843]','active'));
+  const btn=document.querySelector(`[data-mood="${m}"]`);
+  if(btn) btn.classList.add('bg-[#d4a843]','text-black','border-[#d4a843]','active');
+  render();
+}
+function setView(v){
+  view=v;
+  document.getElementById('btn-grid').className = v==='grid'?'px-3 py-1.5 text-xs font-bold bg-[#d4a843] text-black':'px-3 py-1.5 text-xs font-bold bg-[#111] border border-white/10';
+  document.getElementById('btn-list').className = v==='list'?'px-3 py-1.5 text-xs font-bold bg-[#d4a843] text-black':'px-3 py-1.5 text-xs font-bold bg-[#111] border border-white/10';
+  document.getElementById('btn-tape').className = v==='tape'?'px-3 py-1.5 text-xs font-bold bg-[#d4a843] text-black':'px-3 py-1.5 text-xs font-bold bg-[#111] border border-white/10 hidden md:block';
+  const vb=document.getElementById('viewBtn');
+  vb.innerHTML = v==='grid'?'<i data-lucide="layout-grid" class="w-4 h-4"></i>': v==='list'?'<i data-lucide="list" class="w-4 h-4"></i>':'<i data-lucide="cassette-tape" class="w-4 h-4"></i>';
+  lucide.createIcons();
+  render();
+}
+function toggleView(){ setView(view==='grid'?'list': view==='list'?'tape':'grid'); }
+
+function getFiltered(){
+  let list=[...all];
+  if(mood==='fav') list=list.filter(t=>favs.includes(t.file));
+  else if(mood!=='all') list=list.filter(t=>t._mood===mood);
+  const q=(document.getElementById('q').value||document.getElementById('qm').value||'').trim().toLowerCase();
+  if(q) list=list.filter(t=> (t.title+' '+t.artist+' '+t.file).toLowerCase().includes(q) );
+  const sort=document.getElementById('sort').value;
+  if(sort==='name') list.sort((a,b)=>a.title.localeCompare(b.title,'ar'));
+  else if(sort==='artist') list.sort((a,b)=>a.artist.localeCompare(b.artist,'ar'));
+  else if(sort==='shuffle') list.sort(()=>Math.random()-0.5);
+  return {list,q};
+}
+
+function render(){
+  const {list,q}=getFiltered();
+  filtered=list;
+  document.getElementById('shownCount').textContent=list.length;
+  document.getElementById('moodLabel').textContent = mood==='all'?'الكل': mood==='street'?'شارع': mood==='night'?'ليلي': mood==='chill'?'رايق': mood==='heavy'?'تقيل': 'المفضلة';
+  document.getElementById('searchLabel').textContent = q? `"${q}"` : 'بدون بحث';
+  document.getElementById('favCount').textContent=favs.length;
+  const cont=document.getElementById('tracks');
+  const empty=document.getElementById('empty');
+  if(list.length===0){ cont.innerHTML=''; empty.classList.remove('hidden'); return; } else empty.classList.add('hidden');
+
+  if(view==='list'){
+    cont.className='flex flex-col gap-1';
+    cont.innerHTML=list.map((t,i)=>{
+      const gi=all.indexOf(t); const active=gi===playing;
+      const fav=favs.includes(t.file);
+      return `<button onclick="playAt(${gi})" ondblclick="playAt(${gi})" class="flex items-center gap-3 px-3 py-2.5 border-2 text-right ${active?'bg-[#d4a843] text-black border-[#d4a843]':'bg-[#111] border-white/10 hover:border-[#d4a843]'}">
+        <span class="mono text-xs w-6 ${active?'text-black/60':'text-white/20'}">${i+1}</span>
+        <div class="w-8 h-8 ${active?'bg-black text-[#d4a843]':'bg-[#1a1a1a] text-white/60'} grid place-items-center shrink-0"><i data-lucide="music-2" class="w-4 h-4"></i></div>
+        <div class="flex-1 min-w-0 text-right">
+          <div class="font-bold text-sm truncate">${escapeH(t.title)}</div>
+          <div class="mono text-xs ${active?'text-black/60':'text-white/40'} truncate">${escapeH(t.artist)} • ${t._mood} • ${t.file.endsWith('.m4a')?'M4A':'MP3'}</div>
+        </div>
+        <span class="hidden md:block mono text-xs ${active?'text-black/50':'text-white/30'} w-24 truncate">${escapeH(t.file.slice(0,22))}</span>
+        <span onclick="event.stopPropagation();toggleFav('${escapeH(t.file).replaceAll("'","\\'")}')" class="w-8 h-8 grid place-items-center border ${fav?'bg-red-500 border-red-500 text-white':'border-white/10'}"><i data-lucide="heart" class="w-3.5 h-3.5 ${fav?'fill-white':''}"></i></span>
+        <span onclick="event.stopPropagation();addToQueue(${gi})" class="hidden md:grid w-8 h-8 bg-white text-black place-items-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></span>
+      </button>`;
+    }).join('');
+  } else if(view==='tape'){
+    cont.className='grid grid-cols-1 md:grid-cols-2 gap-3';
+    cont.innerHTML=list.map((t,i)=>{
+      const gi=all.indexOf(t); const active=gi===playing;
+      return `<button onclick="playAt(${gi})" class="cassette p-0 text-right card-hover text-left ${active?'border-[#d4a843]':''}">
+        <div class="p-3 flex gap-3">
+          <div class="w-16 h-16 bg-[#1a1a1a] border-2 ${active?'border-[#d4a843]': 'border-white/10'} grid place-items-center shrink-0 relative">
+            <div class="w-3 h-3 bg-white/20 rounded-full absolute top-2 left-2"></div><div class="w-3 h-3 bg-white/20 rounded-full absolute top-2 right-2"></div>
+            <i data-lucide="cassette-tape" class="w-7 h-7 ${active?'text-[#d4a843]':'text-white/30'}"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-sm leading-tight truncate">${escapeH(t.title)}</div>
+            <div class="mono text-xs text-[#d4a843] truncate">${escapeH(t.artist)}</div>
+            <div class="mono text-[10px] text-white/30 truncate mt-1">${i+1} • ${t._mood} • ${escapeH(t.file.slice(0,28))}</div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="w-7 h-7 ${active?'gold-bg text-black':'bg-white text-black'} grid place-items-center"><i data-lucide="${active?'pause':'play'}" class="w-3 h-3 fill-black"></i></span>
+          </div>
+        </div>
+        <div class="h-1 ${active?'gold-bg':'bg-white/5'}"></div>
+      </button>`;
+    }).join('');
+  } else {
+    cont.className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3';
+    cont.innerHTML=list.map((t,i)=>{
+      const gi=all.indexOf(t); const active=gi===playing;
+      const fav=favs.includes(t.file);
+      const moodColor = t._mood==='street'?'bg-red-500': t._mood==='night'?'bg-violet-500': t._mood==='heavy'?'bg-zinc-600':'bg-emerald-500';
+      return `<div class="cassette p-3 card-hover ${active?'border-[#d4a843] bg-[#1a1405]':''}">
+        <div class="flex items-start justify-between gap-2">
+          <span class="mono text-[10px] px-1.5 py-0.5 ${moodColor} text-white">${t._mood}</span>
+          <span class="mono text-[10px] text-white/30">#${String(i+1).padStart(3,'0')} • ${t.file.endsWith('.m4a')?'M4A':'MP3'}</span>
+        </div>
+        <div class="font-black text-[15px] leading-tight mt-2 line-clamp-2 min-h-[44px]">${escapeH(t.title)}</div>
+        <div class="mono text-xs text-[#d4a843] truncate mt-1">${escapeH(t.artist)}</div>
+        <div class="mono text-[10px] text-white/20 truncate mt-1" title="${escapeH(t.file)}">${escapeH(t.file)}</div>
+        <div class="flex items-center gap-1.5 mt-3">
+          <button onclick="playAt(${gi})" class="flex-1 ${active && isPlaying?'bg-white text-black':'gold-bg text-black'} font-black text-xs py-2 flex items-center justify-center gap-1">${active && isPlaying?'<i data-lucide="pause" class="w-3 h-3"></i> يشتغل':'<i data-lucide="play" class="w-3 h-3 fill-black"></i> شغّل'}</button>
+          <button onclick="toggleFav('${escapeH(t.file).replaceAll("'","\\'")}')" class="w-9 h-9 border-2 grid place-items-center ${fav?'bg-red-500 border-red-500 text-white':'border-white/10 hover:border-[#d4a843]'}"><i data-lucide="heart" class="w-4 h-4 ${fav?'fill-white':''}"></i></button>
+          <button onclick="addToQueue(${gi})" class="w-9 h-9 bg-[#111] border border-white/10 grid place-items-center hover:border-[#d4a843]"><i data-lucide="list-plus" class="w-4 h-4"></i></button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  lucide.createIcons();
+  renderQueue(); renderHistory();
+}
+
+// --- Playback ---
+function playAt(i){
+  if(i<0||i>=all.length) return;
+  playing=i; const t=all[i];
+  const url='music/'+encodeURIComponent(t.file);
+  audio.src=url;
+  audio.play().catch(e=>{ alert('فشل التشغيل: '+t.file+'\n'+e.message); });
+  pushHistory(t);
+  loadLyrics(t);
+  updateNow();
+}
+function updateNow(){
+  const t=all[playing]; if(!t) return;
+  document.getElementById('nowTitle').textContent=t.title;
+  document.getElementById('nowArtist').textContent=t.artist+' • '+t._mood;
+  document.getElementById('nowTitleM').textContent=t.title;
+  document.getElementById('nowArtistM').textContent=t.artist;
+  document.getElementById('expTitle').textContent=t.title;
+  document.getElementById('expArtist').textContent=t.artist;
+  render();
+}
+function togglePlay(){
+  if(playing===-1) playAt(0);
+  else if(isPlaying) audio.pause(); else audio.play();
+}
+function prev(){ if(audio.currentTime>3) audio.currentTime=0; else { const p= (playing-1+all.length)%all.length; playAt(p);} }
+function next(){
+  if(queue.length){ const q=queue.shift(); saveQueue(); playAt(q); return; }
+  if(shuffle){ playAt(Math.floor(Math.random()*all.length)); } else playAt((playing+1)%all.length);
+}
+function toggleShuffle(){ shuffle=!shuffle; document.getElementById('shuffleBtn').style.background=shuffle?'#d4a843':''; document.getElementById('shuffleBtn').style.color=shuffle?'#000':''; }
+function toggleRepeat(){ repeat=!repeat; document.getElementById('repeatBtn').style.background=repeat?'#d4a843':''; }
+function shuffleAll(){ shuffle=true; playAt(Math.floor(Math.random()*all.length)); }
+
+function initAudio(){
+  audio.addEventListener('play',()=>{isPlaying=true; updBtn(); document.getElementById('vinylMini').style.animation='spin 3s linear infinite'; document.getElementById('vinylBig').classList.add('spin'); document.getElementById('eq').style.display='flex'});
+  audio.addEventListener('pause',()=>{isPlaying=false; updBtn(); document.getElementById('vinylMini').style.animation=''; document.getElementById('vinylBig').classList.remove('spin'); document.getElementById('eq').style.display='none'});
+  audio.addEventListener('timeupdate',()=>{
+    const cur=audio.currentTime, dur=audio.duration||0;
+    const pct= dur? (cur/dur)*100:0;
+    document.getElementById('progressFill').style.width=pct+'%';
+    document.getElementById('expFill').style.width=pct+'%';
+    document.getElementById('cur').textContent=fmt(cur);
+    document.getElementById('expCur').textContent=fmt(cur);
+    document.getElementById('dur').textContent=fmt(dur);
+    document.getElementById('expDur').textContent=fmt(dur);
+    document.getElementById('seek').value=pct;
+    syncLyrics(cur);
+  });
+  audio.addEventListener('ended',()=>{ if(repeat) audio.play(); else next(); });
+  audio.addEventListener('loadedmetadata',()=>{ document.getElementById('dur').textContent=fmt(audio.duration); });
+  document.getElementById('seek').addEventListener('input',e=>{ if(audio.duration) audio.currentTime=(e.target.value/100)*audio.duration; });
+  document.getElementById('vol').addEventListener('input',e=>audio.volume=e.target.value/100);
+  audio.volume=0.85;
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT') return;
+    if(e.code==='Space'){ e.preventDefault(); togglePlay(); }
+    if(e.key==='ArrowRight') audio.currentTime+=5;
+    if(e.key==='ArrowLeft') audio.currentTime-=5;
+    if(e.key==='j' || e.key==='J') prev();
+    if(e.key==='k' || e.key==='K') togglePlay();
+    if(e.key==='l' || e.key==='L') next();
+  });
+}
+function updBtn(){
+  const icon=isPlaying?'<i data-lucide="pause" class="w-5 h-5 fill-black"></i>':'<i data-lucide="play" class="w-5 h-5 fill-black ml-0.5"></i>';
+  document.getElementById('playBtn').innerHTML=icon;
+  document.getElementById('playBtnM').innerHTML=icon;
+  document.getElementById('expPlay').innerHTML=icon;
+  lucide.createIcons();
+}
+function fmt(s){ if(!isFinite(s)) return '--:--'; const m=Math.floor(s/60), sc=Math.floor(s%60); return m+':'+String(sc).padStart(2,'0'); }
+
+// Favs / Queue / History
+function toggleFav(file){ const i=favs.indexOf(file); if(i>=0) favs.splice(i,1); else favs.push(file); localStorage.setItem('mh5_favs',JSON.stringify(favs)); render(); }
+function toggleFavCurrent(){ if(playing>=0) toggleFav(all[playing].file); }
+function addToQueue(i){ queue.push(i); saveQueue(); renderQueue(); }
+function addToQueueCurrent(){ if(playing>=0) addToQueue(playing); }
+function clearQueue(){ queue=[]; saveQueue(); renderQueue(); }
+function playNextQueue(){ if(queue.length) { const q=queue.shift(); saveQueue(); playAt(q);} else shuffleAll(); }
+function saveQueue(){ localStorage.setItem('mh5_queue',JSON.stringify(queue)); }
+function restoreQueue(){ try{ queue=JSON.parse(localStorage.getItem('mh5_queue')||'[]'); }catch{ queue=[] } }
+function renderQueue(){
+  const el=document.getElementById('queueList');
+  if(!queue.length) el.innerHTML='<div class="mono text-[11px] text-white/20">فاضي — أضف تراكات بـ +</div>';
+  else el.innerHTML=queue.slice(0,8).map((idx,n)=>`<div class="flex items-center gap-2 p-1 bg-white/5 border border-white/5"><span class="mono text-[10px] text-white/30">${n+1}</span><span class="truncate flex-1">${escapeH(all[idx]?.title||'?')}</span><button onclick="queue.splice(${n},1);saveQueue();renderQueue()" class="text-white/30 hover:text-white"><i data-lucide="x" class="w-3 h-3"></i></button></div>`).join('')+(queue.length>8?`<div class="mono text-[10px] text-white/30">+${queue.length-8} كمان</div>`:'');
+  lucide.createIcons();
+}
+function pushHistory(t){
+  history.unshift(t); history=history.slice(0,12);
+  localStorage.setItem('mh5_hist',JSON.stringify(history.map(h=>h.file)));
+  renderHistory();
+}
+function renderHistory(){
+  try{ const files=JSON.parse(localStorage.getItem('mh5_hist')||'[]'); history=files.map(f=>all.find(a=>a.file===f)).filter(Boolean); }catch{}
+  const el=document.getElementById('history');
+  if(!history.length) el.innerHTML='<div class="mono text-[11px] text-white/20">لسه مفيش سجل</div>';
+  else el.innerHTML=history.map(h=>`<div class="truncate mono text-[11px] text-white/40">${escapeH(h.title)} — <span class="text-white/20">${escapeH(h.artist)}</span></div>`).join('');
+}
+
+// Lyrics
+async function loadLyrics(t){
+  const box=document.getElementById('lyricsBox');
+  box.innerHTML='جاري تحميل الكلمات...'; lrcLines=[];
+  const base=t.file.replace(/\.(mp3|m4a)$/i,'');
+  const candidates=[`music/${encodeURIComponent(base)}.lrc`, `music/${encodeURIComponent(base)}_private.lrc`, `music/${encodeURIComponent(t.file)}.lrc`];
+  for(const url of candidates){
+    try{ const r=await fetch(url); if(r.ok){ const txt=await r.text(); if(txt.trim()){ parseLRC(txt); box.innerHTML=''; lrcLines.forEach((l,i)=>{ const d=document.createElement('div'); d.id='lrc-'+i; d.textContent=l.text||'♪'; d.className='py-1 border-r-2 border-transparent pr-2'; box.appendChild(d); }); return; } } }catch{}
+  }
+  box.innerHTML=`<div class="text-white/40">مفيش ملف كلمات للتراك ده.<br><span class="mono text-xs">دور على ${escapeH(base)}.lrc في فولدر MH5</span><br><br><div class="p-3 bg-[#d4a843]/10 border border-[#d4a843]/20 mono text-xs">عدد ملفات LRC في الخزنة: 88 — هتظهر هنا تلقائياً لما تختار تراك ليه كلمات</div></div>`;
+}
+function parseLRC(txt){
+  lrcLines=[];
+  txt.split('\n').forEach(line=>{
+    const m=line.match(/\[(\d+):(\d+)(?:\.(\d+))?\](.*)/);
+    if(m){ const mm=parseInt(m[1]), ss=parseInt(m[2]), cs=parseInt(m[3]||'0'); const t=mm*60+ss+cs/100; lrcLines.push({t, text:m[4].trim()}); }
+    else if(line.trim() && !line.includes('[')) lrcLines.push({t: lrcLines.length? lrcLines[lrcLines.length-1].t+2 : 0, text:line.trim()});
+  });
+  lrcLines.sort((a,b)=>a.t-b.t);
+}
+function syncLyrics(cur){
+  if(!lrcLines.length) return;
+  let idx=lrcLines.findIndex(l=>l.t>cur)-1; if(idx<0) idx=0;
+  document.querySelectorAll('#lyricsBox div').forEach((d,i)=>{
+    d.className = i===idx ? 'py-1 pr-2 border-r-2 border-[#d4a843] bg-[#d4a843]/10 text-white font-bold' : i<idx ? 'py-1 pr-2 border-r-2 border-transparent text-white/40' : 'py-1 pr-2 border-r-2 border-transparent text-white/70';
+    if(i===idx) d.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+}
+
+// Waveform via Web Audio
+let an, dataArray, ctx, ctxBig;
+function setupWave(){
+  const canvas=document.getElementById('wave'), canvasBig=document.getElementById('waveBig');
+  ctx=canvas.getContext('2d'); ctxBig=canvasBig.getContext('2d');
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const src=ac.createMediaElementSource(audio);
+    an=ac.createAnalyser(); an.fftSize=128; src.connect(an); an.connect(ac.destination);
+    dataArray=new Uint8Array(an.frequencyBinCount);
+    window.an=an; window.dataArray=dataArray; window._ac=ac;
+    function draw(){
+      requestAnimationFrame(draw);
+      if(!an) return;
+      an.getByteFrequencyData(dataArray);
+      [ [ctx,80,18], [ctxBig,420,80] ].forEach(([c,w,h])=>{
+        c.fillStyle='#111'; c.fillRect(0,0,w,h);
+        const barW=w/dataArray.length;
+        for(let i=0;i<dataArray.length;i++){
+          const v=dataArray[i]/255; const bh=v*h*0.9;
+          c.fillStyle = isPlaying ? (i%3===0?'#d4a843':'#fff') : '#333';
+          c.fillRect(i*barW, h-bh, barW-1, bh);
+        }
+      });
+    }
+    draw();
+    audio.addEventListener('play',()=>{ if(ac.state==='suspended') ac.resume(); });
+  }catch(e){ console.log('wave fail',e); }
+}
+
+function toggleExpand(){ const v=document.getElementById('vaultView'); v.classList.toggle('hidden'); v.classList.toggle('flex'); lucide.createIcons(); }
+function openStats(){ alert(`MH5 VAULT — إحصائيات الخزنة\n\n411 تراك • 2.3GB\n313 MP3 / 98 M4A / 88 LRC\nأكتر فنان: BiGSaM (13) • Marwan Pablo (10+8) • Hassan Maddiy (8)\nUnknown: 134 (ملفات بأرقام)\nJunction: D:\\MH5 → spotify-clone/music ✓`); }
+
+// search wiring
+document.getElementById('q')?.addEventListener('input', render);
+document.getElementById('qm')?.addEventListener('input', e=>{ document.getElementById('q').value=e.target.value; render(); });
+
+load();
+
+// ——— Arsenal Lottie Wave — lottie-web from D:\Arsenal\10_MotionDesign\lottie-library
+try{
+  const waveEl=document.getElementById('lottieWave');
+  if(window.lottie && waveEl){
+    const anim=lottie.loadAnimation({container:waveEl, renderer:'svg', loop:true, autoplay:true, path:'arsenal/10_MotionDesign/lottie-library/gh-lottie-flutter-loading.json'});
+    // tie speed to audio
+    setInterval(()=>{ anim.setSpeed(isPlaying? 1.4 : 0.15); }, 400);
+  }
+  // dotLottie EQ speed sync
+  const dotEq=document.getElementById('lottieEq');
+  if(dotEq){
+    setInterval(()=>{ dotEq.setSpeed(isPlaying? 1.6 : 0.2); dotEq.style.opacity=isPlaying? '1':'0.45'; }, 300);
+  }
+}catch(e){ console.log('lottie arsenal fail',e); }
+</script>
+
+<!-- Arsenal 3D BoomBox — glTF from D:\Arsenal\10_MotionDesign\gltf-assets\Models\BoomBox -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas=document.getElementById('boomboxCanvas');
+const statusEl=document.getElementById('boomStatus');
+if(canvas){
+  const renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.8));
+  const rect=canvas.getBoundingClientRect();
+  renderer.setSize(rect.width, rect.height, false);
+  const scene=new THREE.Scene();
+  scene.background=null;
+  const camera=new THREE.PerspectiveCamera(32, rect.width/rect.height, 0.1, 100);
+  camera.position.set(2.2, 1.4, 2.8);
+  const controls=new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping=true; controls.dampingFactor=0.08; controls.minDistance=1.2; controls.maxDistance=6;
+  controls.autoRotate=true; controls.autoRotateSpeed=0.7;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x222222, 1.2));
+  const dir=new THREE.DirectionalLight(0xd4a843, 1.5); dir.position.set(3,4,2); scene.add(dir);
+  const point=new THREE.PointLight(0xd4a843, 8, 10); point.position.set(0,1.2,0.8); scene.add(point);
+  // HDRI-ish ambient from PolyHaven not loaded to keep lightweight — use gradient
+  const loader=new GLTFLoader();
+  loader.load('arsenal/10_MotionDesign/gltf-assets/Models/BoomBox/glTF/BoomBox.gltf', (gltf)=>{
+    const model=gltf.scene;
+    model.scale.set(85,85,85);
+    model.position.set(0,-0.35,0);
+    model.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; }});
+    scene.add(model);
+    statusEl.textContent='BoomBox ✓';
+    statusEl.className='mono text-[10px] text-emerald-400';
+    // audio reactive scale
+    let base=Date.now();
+    function animate(){
+      requestAnimationFrame(animate);
+      controls.update();
+      const t=(Date.now()-base)/1000;
+      // subtle float
+      model.rotation.y += 0.002;
+      // audio reactivity if analyser exists
+      let boost=0;
+      try{ if(window.an && window.dataArray){ boost = window.dataArray[2]/255; } }catch{}
+      const s= isPlaying ? 1 + boost*0.12 + Math.sin(t*2.2)*0.01 : 1;
+      model.scale.set(85*s,85*s,85*s);
+      point.intensity = isPlaying ? 6 + boost*14 : 3;
+      renderer.render(scene,camera);
+    }
+    animate();
+    // expose for global wave
+    window._boomModel=model;
+  }, undefined, (e)=>{
+    console.error('boombox load fail',e);
+    statusEl.textContent='load fail — using glb';
+    // fallback to glb
+    loader.load('arsenal/10_MotionDesign/gltf-assets/Models/BoomBox/glTF-Binary/BoomBox.glb', (gltf)=>{
+      const model=gltf.scene; model.scale.set(85,85,85); scene.add(model);
+      statusEl.textContent='BoomBox glb ✓';
+    });
+  });
+  // resize
+  const ro=new ResizeObserver(()=>{
+    const r=canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect=r.width/r.height; camera.updateProjectionMatrix();
+  });
+  ro.observe(canvas.parentElement);
+  // toggle autoRotate on play
+  const audioEl=document.getElementById('audio');
+  if(audioEl){
+    audioEl.addEventListener('play',()=> controls.autoRotate=true);
+    audioEl.addEventListener('pause',()=> controls.autoRotate=false);
+  }
+} else {
+  console.log('boombox canvas missing');
+}
+</script>
+</body>
+</html>

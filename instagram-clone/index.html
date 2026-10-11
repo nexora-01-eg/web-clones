@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Clone — 10/10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>body{font-family:Inter,sans-serif}</style>
+</head>
+<body class="bg-black text-white antialiased">
+<div class="max-w-[900px] mx-auto flex">
+  <aside class="hidden md:flex w-[200px] flex-col border-r border-white/10 p-3 h-screen sticky top-0">
+    <div class="font-black italic text-xl">Instagram</div>
+    <nav class="mt-6 space-y-1 text-sm">
+      <a class="flex items-center gap-3 px-2 py-2 rounded-lg bg-white text-black font-semibold"><i data-lucide="home" class="w-4 h-4"></i> Home</a>
+      <a class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-white/10"><i data-lucide="search" class="w-4 h-4"></i> Search</a>
+      <a class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-white/10"><i data-lucide="heart" class="w-4 h-4"></i> Notifications</a>
+      <a class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-white/10"><i data-lucide="send" class="w-4 h-4"></i> Messages</a>
+    </nav>
+  </aside>
+  <main class="flex-1 max-w-[470px] mx-auto border-x border-white/10 min-h-screen">
+    <div class="flex gap-3 p-3 overflow-auto border-b border-white/10">
+      <div class="flex flex-col items-center gap-1"><div class="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-yellow-400 to-pink-600"><img src="https://i.pravatar.cc/100?img=5" class="w-full h-full rounded-full border-2 border-black object-cover"></div><span class="text-xs">layla</span></div>
+      <div class="flex flex-col items-center gap-1"><div class="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-yellow-400 to-pink-600"><img src="https://i.pravatar.cc/100?img=8" class="w-full h-full rounded-full border-2 border-black"></div><span class="text-xs">omar</span></div>
+      <div class="flex flex-col items-center gap-1"><div class="w-14 h-14 rounded-full p-[2px] bg-zinc-700"><img src="https://i.pravatar.cc/100?img=12" class="w-full h-full rounded-full border-2 border-black"></div><span class="text-xs">you</span></div>
+    </div>
+    <div id="feed"></div>
+  </main>
+  <aside class="hidden lg:block w-[300px] p-4">
+    <div class="flex items-center gap-2"><img src="https://i.pravatar.cc/100?img=12" class="w-8 h-8 rounded-full"><span class="text-sm font-semibold">you</span><span class="ml-auto text-xs text-sky-400">Switch</span></div>
+    <div class="text-xs text-white/50 mt-4">Suggested for you</div>
+    <div class="mt-2 space-y-2 text-sm"><div class="flex items-center gap-2"><img src="https://i.pravatar.cc/100?img=14" class="w-8 h-8 rounded-full"><span>nexora</span><span class="ml-auto text-xs text-sky-400">Follow</span></div></div>
+  </aside>
+</div>
+<script>
+lucide.createIcons();
+let posts=[
+  {user:'layla', likes:412, img:'https://picsum.photos/seed/ig1/600/600', cap:'Sunset in Dahab 🌅 #buildinpublic'},
+  {user:'omar', likes:289, img:'https://picsum.photos/seed/ig2/600/750', cap:'Shipping at 2AM 🚀'},
+  {user:'sara', likes:533, img:'https://picsum.photos/seed/ig3/600/600', cap:'Figma auto-layout is life'},
+];
+const feed=document.getElementById('feed');
+function render(){
+  feed.innerHTML='';
+  posts.forEach((p,i)=>{
+    const d=document.createElement('div');
+    d.className='border-b border-white/10';
+    d.innerHTML=`
+      <div class="flex items-center gap-2 p-3"><img src="https://i.pravatar.cc/100?img=${10+i}" class="w-8 h-8 rounded-full"><span class="text-sm font-semibold">${p.user}</span><span class="ml-auto">⋯</span></div>
+      <img src="${p.img}" class="w-full object-cover">
+      <div class="p-3 flex items-center gap-3"><button onclick="like(${i})" class="text-xl">${p.liked?'♥':'♡'}</button><span>💬</span><span>↗</span><span class="ml-auto">🔖</span></div>
+      <div class="px-3 pb-1 text-sm font-bold">${p.likes} likes</div>
+      <div class="px-3 pb-3 text-sm"><span class="font-bold">${p.user}</span> ${p.cap}</div>
+    `;
+    d.querySelector('img').ondblclick=()=>like(i);
+    feed.appendChild(d);
+  });
+}
+function like(i){ posts[i].liked=!posts[i].liked; posts[i].likes+= posts[i].liked?1:-1; render(); }
+render();
+</script>
+</body>
+</html>

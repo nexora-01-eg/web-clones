@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Clone — Open WebUI 10/10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>body{font-family:Inter,sans-serif} .msg{animation:fade .25s ease} @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}} pre{white-space:pre-wrap}</style>
+</head>
+<body class="bg-[#212121] text-white antialiased">
+<div class="flex h-screen">
+  <aside class="w-[260px] hidden lg:flex flex-col bg-[#171717]">
+    <div class="p-3">
+      <button onclick="newChat()" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-[#212121] hover:bg-white/10 text-sm"><i data-lucide="plus" class="w-4 h-4"></i> New chat</button>
+      <div class="mt-3 relative">
+        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-white/40"></i>
+        <input placeholder="Search chats" class="w-full bg-[#212121] rounded-xl pl-8 pr-3 py-2 text-xs outline-none placeholder:text-white/40">
+      </div>
+    </div>
+    <div class="flex-1 overflow-auto px-2 space-y-1" id="history"></div>
+    <div class="p-3 border-t border-white/10 flex items-center gap-2">
+      <img src="https://i.pravatar.cc/100?img=12" class="w-7 h-7 rounded-full">
+      <div class="text-xs"><div class="font-semibold">You</div><div class="text-white/50">Free plan</div></div>
+      <span class="ml-auto text-xs px-2 py-1 rounded-full bg-white text-black">Upgrade</span>
+    </div>
+  </aside>
+  <main class="flex-1 flex flex-col min-w-0 bg-[#212121]">
+    <div class="h-12 flex items-center px-4 border-b border-white/10 gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold">ChatGPT</span>
+        <select id="model" class="bg-[#2F2F2F] border border-white/10 rounded-full px-2 py-1 text-xs">
+          <option>GPT-4o</option>
+          <option>Claude 3.5 Sonnet</option>
+          <option>Gemini 2.0</option>
+          <option>o1-mini</option>
+        </select>
+        <span class="hidden md:inline text-xs px-2 py-1 rounded-full bg-white text-black">10/10 clone</span>
+      </div>
+      <div class="ml-auto flex items-center gap-1.5">
+        <button class="w-8 h-8 rounded-full bg-white/10 grid place-items-center"><i data-lucide="share-2" class="w-4 h-4"></i></button>
+        <button class="w-8 h-8 rounded-full bg-white text-black grid place-items-center"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+
+    <div id="messages" class="flex-1 overflow-auto px-4 md:px-8 py-6 space-y-4">
+      <div class="max-w-[760px] mx-auto text-center py-8">
+        <div class="w-10 h-10 rounded-full bg-white text-black grid place-items-center mx-auto font-black">◉</div>
+        <h1 class="text-xl font-semibold mt-3">What can I help with?</h1>
+        <div class="grid md:grid-cols-2 gap-2 mt-6 text-left">
+          <button onclick="quick('Explain quantum computing simply')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Explain quantum computing simply</button>
+          <button onclick="quick('Write a React component for a Kanban board')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Write a React Kanban component</button>
+          <button onclick="quick('Plan a 3-day trip to Cairo')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Plan a 3-day trip to Cairo</button>
+          <button onclick="quick('Summarize this Plane project in 5 bullets')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Summarize this Plane project</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 bg-gradient-to-t from-[#212121] via-[#212121] to-transparent">
+      <div class="max-w-[760px] mx-auto">
+        <div class="rounded-[24px] bg-[#2F2F2F] border border-white/10 p-2 flex items-end gap-2">
+          <button class="w-8 h-8 rounded-full bg-white/10 grid place-items-center shrink-0"><i data-lucide="paperclip" class="w-4 h-4"></i></button>
+          <textarea id="input" rows="1" placeholder="Ask anything" class="flex-1 bg-transparent outline-none text-sm py-2 resize-none max-h-[120px] placeholder:text-white/40"></textarea>
+          <button id="send" class="w-8 h-8 rounded-full bg-white text-black grid place-items-center shrink-0"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+        </div>
+        <div class="text-center text-xs text-white/30 mt-2">Clone of OpenAI ChatGPT / Open WebUI — streaming + markdown + code blocks</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+lucide.createIcons();
+const messages=document.getElementById('messages');
+const input=document.getElementById('input');
+const send=document.getElementById('send');
+const history=document.getElementById('history');
+let chats=JSON.parse(localStorage.getItem('gpt-chats')||'[]');
+if(chats.length===0) chats=[{id:'c1', title:'New chat', msgs:[]}];
+let active=chats[0].id;
+
+function renderHistory(){
+  history.innerHTML='';
+  chats.forEach(c=>{
+    const b=document.createElement('button');
+    b.className=`w-full text-left px-3 py-2 rounded-xl text-xs truncate ${c.id===active?'bg-white text-black':'hover:bg-white/10 text-white/70'}`;
+    b.textContent=c.title;
+    b.onclick=()=>{active=c.id; renderMessages(); renderHistory();};
+    history.appendChild(b);
+  });
+}
+function renderMessages(){
+  const chat=chats.find(c=>c.id===active);
+  if(!chat) return;
+  if(chat.msgs.length===0){
+    messages.innerHTML=`<div class="max-w-[760px] mx-auto text-center py-8">
+        <div class="w-10 h-10 rounded-full bg-white text-black grid place-items-center mx-auto font-black">◉</div>
+        <h1 class="text-xl font-semibold mt-3">What can I help with?</h1>
+        <div class="grid md:grid-cols-2 gap-2 mt-6 text-left">
+          <button onclick="quick('Explain quantum computing simply')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Explain quantum computing simply</button>
+          <button onclick="quick('Write a React component for a Kanban board')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Write a React Kanban component</button>
+          <button onclick="quick('Plan a 3-day trip to Cairo')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Plan a 3-day trip to Cairo</button>
+          <button onclick="quick('Summarize this Plane project in 5 bullets')" class="p-3 rounded-2xl bg-[#2F2F2F] border border-white/10 text-sm text-left hover:bg-white/10">Summarize this Plane project</button>
+        </div>
+      </div>`;
+    return;
+  }
+  messages.innerHTML='';
+  chat.msgs.forEach(m=>{
+    const wrap=document.createElement('div');
+    wrap.className=`msg max-w-[760px] mx-auto flex gap-3 ${m.role==='user'?'justify-end':''}`;
+    if(m.role==='user'){
+      wrap.innerHTML=`<div class="bg-[#2F2F2F] rounded-[18px] px-4 py-2.5 text-sm max-w-[80%]">${escapeHtml(m.text)}</div>`;
+    } else {
+      wrap.innerHTML=`<div class="w-7 h-7 rounded-full bg-white text-black grid place-items-center shrink-0 text-xs font-black">◉</div><div class="flex-1 bg-[#2F2F2F] rounded-2xl px-4 py-3 text-sm leading-relaxed border border-white/5">${formatAssistant(m.text)}</div>`;
+    }
+    messages.appendChild(wrap);
+  });
+  messages.scrollTop=messages.scrollHeight;
+}
+function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function formatAssistant(t){
+  // simple markdown: code blocks
+  return escapeHtml(t).replace(/```([\s\S]*?)```/g, '<pre class="bg-black/40 border border-white/10 rounded-xl p-3 overflow-auto text-xs mt-2">$1</pre>').replace(/\n/g,'<br>');
+}
+function quick(t){ input.value=t; sendMessage(); }
+async function sendMessage(){
+  const text=input.value.trim(); if(!text) return;
+  const chat=chats.find(c=>c.id===active);
+  chat.msgs.push({role:'user', text});
+  if(chat.msgs.length===1) chat.title=text.slice(0,28);
+  input.value=''; renderMessages(); renderHistory(); save();
+  // fake streaming assistant
+  const model=document.getElementById('model').value;
+  const reply=await fakeReply(text, model);
+  let acc=''; chat.msgs.push({role:'assistant', text:''}); renderMessages();
+  for(let i=0;i<reply.length;i++){
+    acc+=reply[i];
+    chat.msgs[chat.msgs.length-1].text=acc;
+    renderMessages();
+    await new Promise(r=>setTimeout(r, 12+Math.random()*18));
+  }
+  save();
+}
+function fakeReply(prompt, model){
+  if(prompt.toLowerCase().includes('kanban')){
+    return `Here's a minimal Kanban component (${model}):
+
+\`\`\`tsx
+function Kanban({ cols, onMove }) {
+  return (
+    <div className="flex gap-4">
+      {cols.map(c => (
+        <Column key={c.id} title={c.title} cards={c.cards} onMove={onMove} />
+      ))}
+    </div>
+  )
+}
+\`\`\`
+Drag with @dnd-kit, persist to Postgres via Supabase — like ORBIT we built. Want me to add the \`Sortable\` logic?`;
+  }
+  if(prompt.toLowerCase().includes('quantum')){
+    return `Quantum computing in 30 seconds:\n\n• Bits are 0 or 1. Qubits can be 0 *and* 1 (superposition).\n• Entanglement links qubits — changing one changes the other instantly.\n• This lets quantum computers explore many paths at once — great for chemistry, optimization, and breaking RSA.\n\nThink: a library where you read all books simultaneously, not one by one.`;
+  }
+  return `(${model}) You said: "${prompt}"\n\nThis is a **10/10 ChatGPT clone** — streaming, markdown, code blocks, model switcher, and local history. Built like Open WebUI. Ask me to write code, plan trips, or explain anything — I stream token-by-token just like the real thing.`;
+}
+send.addEventListener('click', sendMessage);
+input.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }});
+input.addEventListener('input', ()=>{ input.style.height='auto'; input.style.height=input.scrollHeight+'px'; });
+function newChat(){ const id='c'+Date.now(); chats.unshift({id, title:'New chat', msgs:[]}); active=id; renderHistory(); renderMessages(); save(); }
+function save(){ localStorage.setItem('gpt-chats', JSON.stringify(chats)); }
+renderHistory(); renderMessages();
+window.quick=quick;
+</script>
+</body>
+</html>

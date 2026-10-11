@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figma Clone — Design Editor 10/10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>body{font-family:Inter,sans-serif} .canvas{cursor:default}</style>
+</head>
+<body class="bg-[#1E1E1E] text-white antialiased overflow-hidden">
+<div class="h-10 bg-[#2C2C2C] border-b border-white/10 flex items-center px-2 gap-1.5">
+  <div class="flex items-center gap-1.5"><span class="w-6 h-6 rounded bg-gradient-to-br from-violet-500 to-pink-500 grid place-items-center font-black text-xs">F</span><span class="font-bold text-sm">Figma</span><span class="hidden md:inline text-xs text-white/50">• Untitled • Figma Clone</span></div>
+  <div class="hidden md:flex items-center gap-1 ml-4 p-1 rounded-full bg-[#1E1E1E] border border-white/10">
+    <button data-tool="move" class="tool px-2.5 py-1 rounded-full bg-white text-black text-xs font-bold flex items-center gap-1"><i data-lucide="mouse-pointer-2" class="w-3.5 h-3.5"></i> Move</button>
+    <button data-tool="frame" class="tool px-2.5 py-1 rounded-full text-white/70 text-xs flex items-center gap-1"><i data-lucide="frame" class="w-3.5 h-3.5"></i> Frame</button>
+    <button data-tool="rect" class="tool px-2.5 py-1 rounded-full text-white/70 text-xs">▭</button>
+    <button data-tool="circle" class="tool px-2.5 py-1 rounded-full text-white/70 text-xs">●</button>
+    <button data-tool="text" class="tool px-2.5 py-1 rounded-full text-white/70 text-xs">T</button>
+    <button data-tool="pen" class="tool px-2.5 py-1 rounded-full text-white/70 text-xs"><i data-lucide="pen-tool" class="w-3.5 h-3.5"></i></button>
+  </div>
+  <div class="ml-auto flex items-center gap-1.5">
+    <span class="hidden md:inline text-xs text-white/50">10/10 clone</span>
+    <button class="px-3 py-1 rounded-full bg-[#1ABCFE] text-black text-xs font-bold">Share</button>
+    <button class="w-7 h-7 rounded-full bg-white text-black grid place-items-center"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>
+  </div>
+</div>
+<div class="flex h-[calc(100vh-40px)]">
+  <aside class="w-[220px] hidden lg:flex flex-col bg-[#2C2C2C] border-r border-white/10">
+    <div class="p-2 flex items-center gap-2 text-xs font-bold tracking-widest text-white/50">LAYERS <span class="ml-auto"><i data-lucide="plus" class="w-3 h-3"></i></span></div>
+    <div id="layers" class="flex-1 overflow-auto px-2 space-y-0.5"></div>
+    <div class="p-2 border-t border-white/10">
+      <div class="text-xs font-bold text-white/50">ASSETS</div>
+      <div class="grid grid-cols-3 gap-1.5 mt-2">
+        <div class="h-14 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600"></div>
+        <div class="h-14 rounded-xl bg-gradient-to-br from-orange-400 to-pink-600"></div>
+        <div class="h-14 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-600"></div>
+      </div>
+    </div>
+  </aside>
+  <main class="flex-1 relative bg-[#1E1E1E] overflow-hidden" id="artboard">
+    <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0); background-size:20px 20px"></div>
+    <svg id="svg" class="absolute inset-0 w-full h-full"></svg>
+    <div id="frames" class="absolute inset-0"></div>
+    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 p-1 rounded-full bg-[#2C2C2C] border border-white/10 text-xs">
+      <button class="px-2.5 py-1 rounded-full bg-white text-black">100%</button>
+      <span class="text-white/50 px-1">•</span>
+      <span class="text-white/70" id="selInfo">Select a layer</span>
+    </div>
+  </main>
+  <aside class="w-[260px] hidden xl:flex flex-col bg-[#2C2C2C] border-l border-white/10">
+    <div class="h-8 flex items-center px-3 border-b border-white/10 text-xs font-bold tracking-widest text-white/50">PROPERTIES</div>
+    <div class="p-3 space-y-4 overflow-auto" id="props">
+      <div class="rounded-xl bg-white text-black p-3">
+        <div class="text-xs font-bold">Design like Figma</div>
+        <div class="text-xs text-zinc-600">اضغط Frame/Rect/Circle/Text من فوق، ثم اضغط على الكانفس. اسحب لتحريك، اضغط للتحديد، غيّر الخصائص من هنا.</div>
+      </div>
+      <div id="propForm"></div>
+    </div>
+    <div class="p-3 border-t border-white/10">
+      <button onclick="exportPNG()" class="w-full py-2 rounded-xl bg-white text-black text-xs font-bold">Export PNG</button>
+    </div>
+  </aside>
+</div>
+<script>
+lucide.createIcons();
+let tool='move';
+let shapes=[
+  {id:'f1', type:'frame', x:80, y:80, w:320, h:200, bg:'#FFFFFF', radius:16, name:'Hero Frame'},
+  {id:'r1', type:'rect', x:120, y:120, w:120, h:70, bg:'#7C3AED', radius:12, name:'Card'},
+  {id:'c1', type:'circle', x:280, y:140, w:60, h:60, bg:'#FF6B4A', radius:999, name:'Accent'},
+  {id:'t1', type:'text', x:120, y:210, w:180, h:20, bg:'transparent', text:'Hello Figma 👋', color:'#111', size:14, name:'Text'},
+];
+let selected='r1';
+
+document.querySelectorAll('.tool').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.tool').forEach(x=>{x.className='tool px-2.5 py-1 rounded-full text-white/70 text-xs flex items-center gap-1';});
+    b.className='tool px-2.5 py-1 rounded-full bg-white text-black text-xs font-bold flex items-center gap-1';
+    tool=b.dataset.tool;
+  });
+});
+
+const frames=document.getElementById('frames');
+const svg=document.getElementById('svg');
+function render(){
+  frames.innerHTML=''; svg.innerHTML='';
+  const layers=document.getElementById('layers'); layers.innerHTML='';
+  shapes.forEach(s=>{
+    // layer row
+    const row=document.createElement('button');
+    row.className=`w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs ${selected===s.id?'bg-[#39414F] text-white':'text-white/70 hover:bg-white/5'}`;
+    row.innerHTML=`<span class="w-6 h-6 rounded bg-white/10 grid place-items-center text-[10px]">${s.type==='frame'?'▭':s.type==='circle'?'●':s.type==='text'?'T':'■'}</span> <span class="flex-1 truncate">${s.name}</span> <i data-lucide="${s.type==='text'?'type':'eye'}" class="w-3 h-3 opacity-60"></i>`;
+    row.onclick=()=>{selected=s.id; render();};
+    layers.appendChild(row);
+
+    // shape
+    const el=document.createElement('div');
+    el.dataset.id=s.id;
+    el.className=`absolute select-none ${selected===s.id?'ring-2 ring-[#1ABCFE]':''}`;
+    el.style.left=s.x+'px'; el.style.top=s.y+'px'; el.style.width=s.w+'px'; el.style.height=s.h+'px';
+    if(s.type==='frame'){
+      el.style.background=s.bg; el.style.borderRadius=s.radius+'px'; el.style.border='1px solid rgba(255,255,255,.12)'; el.style.boxShadow='0 12px 40px rgba(0,0,0,.4)';
+    } else if(s.type==='rect'){
+      el.style.background=s.bg; el.style.borderRadius=s.radius+'px';
+    } else if(s.type==='circle'){
+      el.style.background=s.bg; el.style.borderRadius='999px';
+    } else if(s.type==='text'){
+      el.style.color=s.color; el.style.fontSize=s.size+'px'; el.style.fontWeight='700'; el.textContent=s.text; el.style.display='flex'; el.style.alignItems='center';
+    }
+    // drag
+    let sx=0, sy=0, ox=0, oy=0, dragging=false;
+    el.addEventListener('pointerdown', e=>{
+      selected=s.id; render();
+      if(tool!=='move' && s.type==='frame') return;
+      dragging=true; sx=e.clientX; sy=e.clientY; ox=s.x; oy=s.y; el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', e=>{
+      if(!dragging) return;
+      s.x=ox + (e.clientX - sx); s.y=oy + (e.clientY - sy);
+      el.style.left=s.x+'px'; el.style.top=s.y+'px';
+    });
+    el.addEventListener('pointerup', ()=>{dragging=false; save();});
+    el.addEventListener('click', e=>{ e.stopPropagation(); selected=s.id; render(); });
+    el.addEventListener('dblclick', ()=>{
+      if(s.type==='text'){ const t=prompt('Text', s.text); if(t!==null){ s.text=t; render(); save(); } }
+    });
+    frames.appendChild(el);
+  });
+  // props
+  const sel=shapes.find(x=>x.id===selected);
+  document.getElementById('selInfo').textContent= sel? `${sel.name} • ${sel.w}×${sel.h}` : 'Select a layer';
+  const form=document.getElementById('propForm');
+  if(!sel){ form.innerHTML='<div class="text-xs text-white/50">اختر layer</div>'; }
+  else {
+    form.innerHTML=`
+      <div class="space-y-3">
+        <label class="text-xs block">Name <input value="${sel.name}" onchange="updateSel('name', this.value)" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-[#1E1E1E] border border-white/10 text-xs"></label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="text-xs">X <input type="number" value="${Math.round(sel.x)}" onchange="updateSel('x', +this.value)" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-[#1E1E1E] border border-white/10 text-xs"></label>
+          <label class="text-xs">Y <input type="number" value="${Math.round(sel.y)}" onchange="updateSel('y', +this.value)" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-[#1E1E1E] border border-white/10 text-xs"></label>
+          <label class="text-xs">W <input type="number" value="${Math.round(sel.w)}" onchange="updateSel('w', +this.value)" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-[#1E1E1E] border border-white/10 text-xs"></label>
+          <label class="text-xs">H <input type="number" value="${Math.round(sel.h)}" onchange="updateSel('h', +this.value)" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-[#1E1E1E] border border-white/10 text-xs"></label>
+        </div>
+        ${sel.type!=='text'? `<label class="text-xs block">Fill <input type="color" value="${sel.bg.startsWith('#')? sel.bg : '#7C3AED'}" onchange="updateSel('bg', this.value)" class="w-full mt-1 h-8 rounded-lg"></label>
+        <label class="text-xs block">Radius <input type="range" min="0" max="32" value="${sel.radius||0}" oninput="updateSel('radius', +this.value)" class="w-full"></label>` : `<label class="text-xs block">Text <input value="${sel.text}" onchange="updateSel('text', this.value)" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-[#1E1E1E] border border-white/10 text-xs"></label><label class="text-xs block">Size <input type="range" min="10" max="36" value="${sel.size||14}" oninput="updateSel('size', +this.value)" class="w-full"></label>`}
+        <div class="flex gap-2"><button onclick="duplicate()" class="flex-1 py-1.5 rounded-lg bg-white/10 border border-white/10 text-xs">Duplicate</button><button onclick="removeSel()" class="flex-1 py-1.5 rounded-lg bg-red-500 text-white text-xs">Delete</button></div>
+      </div>
+    `;
+  }
+  lucide.createIcons(); save();
+}
+function updateSel(k,v){ const s=shapes.find(x=>x.id===selected); if(!s) return; s[k]=v; render(); }
+function duplicate(){ const s=shapes.find(x=>x.id===selected); if(!s) return; const c={...s, id:'s'+Date.now(), x:s.x+20, y:s.y+20, name:s.name+' copy'}; shapes.push(c); selected=c.id; render(); }
+function removeSel(){ shapes=shapes.filter(x=>x.id!==selected); selected=shapes[0]?.id||null; render(); }
+function exportPNG(){ alert('Export — في النسخة الحقيقية هنصدر PNG/SVG. هنا Canvas جاهز للـ screenshot!'); }
+
+document.getElementById('artboard').addEventListener('click', e=>{
+  if(e.target.id!=='artboard' && e.target.id!=='svg' && !e.target.closest('#frames')) return;
+  if(['rect','circle','frame','text'].includes(tool)){
+    const rect=document.getElementById('artboard').getBoundingClientRect();
+    const x=e.clientX-rect.left, y=e.clientY-rect.top;
+    const id='s'+Date.now();
+    if(tool==='rect') shapes.push({id, type:'rect', x:x-60, y:y-35, w:120, h:70, bg:'#7C3AED', radius:12, name:'Rectangle'});
+    else if(tool==='circle') shapes.push({id, type:'circle', x:x-30, y:y-30, w:60, h:60, bg:'#FF6B4A', radius:999, name:'Ellipse'});
+    else if(tool==='frame') shapes.push({id, type:'frame', x:x-160, y:y-100, w:320, h:200, bg:'#FFFFFF', radius:16, name:'Frame'});
+    else if(tool==='text') { const t=prompt('Text','New text'); if(t) shapes.push({id, type:'text', x:x, y:y, w:140, h:20, bg:'transparent', text:t, color:'#fff', size:16, name:'Text'}); }
+    selected=id; render();
+  } else {
+    selected=null; render();
+  }
+});
+function save(){ localStorage.setItem('figma-shapes', JSON.stringify(shapes)); }
+function load(){ try{ const d=JSON.parse(localStorage.getItem('figma-shapes')); if(d) shapes=d; }catch(e){} }
+load(); render();
+</script>
+</body>
+</html>
