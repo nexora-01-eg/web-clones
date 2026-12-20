@@ -1,1 +1,87 @@
-﻿<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>web-clones</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:3rem auto;padding:0 1.5rem}a{display:block;padding:.8rem 1rem;margin:.5rem 0;border:1px solid #ddd;border-radius:8px;text-decoration:none;color:#111}a:hover{background:#f6f6f6}small{color:#666}</style></head><body><h1>web-clones</h1><p><small>0 pages</small></p></body></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Clones</title>
+<style>
+:root{--bg:#08090a;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.10);--gold:#c9a961;--gold-2:#e6cf9a;--cream:#f3ece0;--dim:#9a958c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--cream)}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55;
+ background-image:radial-gradient(900px 500px at 15% -10%,rgba(201,169,97,.16),transparent 60%),radial-gradient(700px 400px at 90% 0%,rgba(201,169,97,.08),transparent 55%);
+ background-repeat:no-repeat;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 22px 90px}
+header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
+h1{font-size:clamp(28px,4vw,44px);margin:0;letter-spacing:-.02em;font-weight:700}
+h1 span{color:var(--gold)}
+.sub{color:var(--dim);font-size:15px;margin-top:6px}
+.badge{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--gold-2);white-space:nowrap}
+.search{position:sticky;top:0;z-index:5;padding:14px 0 16px;background:linear-gradient(180deg,rgba(8,9,10,.96),rgba(8,9,10,.86) 70%,transparent)}
+input[type=search]{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--cream);
+ font:inherit;font-size:15px;outline:none;backdrop-filter:blur(14px);transition:border-color .18s,box-shadow .18s}
+input[type=search]:focus{border-color:rgba(201,169,97,.65);box-shadow:0 0 0 3px rgba(201,169,97,.14)}
+input[type=search]::placeholder{color:#7d7871}
+section{margin:34px 0 0}
+h2{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+h2 em{font-style:normal;color:var(--dim);font-size:12px;letter-spacing:0;text-transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+a.card{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);backdrop-filter:blur(12px);
+ text-decoration:none;color:var(--cream);transition:transform .16s,border-color .16s,background .16s}
+a.card:hover{transform:translateY(-2px);border-color:rgba(201,169,97,.5);background:rgba(201,169,97,.07)}
+.card b{display:block;font-size:15px;font-weight:600;margin-bottom:5px;overflow-wrap:anywhere}
+.card small{color:var(--dim);font-size:12px;display:block;overflow-wrap:anywhere;direction:ltr;unicode-bidi:plaintext}
+.empty{color:var(--dim);padding:26px 2px}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:#6f6a63;font-size:12.5px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <h1>Web Clones</h1>
+  <div class="sub">Interface clones — one page per product</div>
+ </div>
+ <div class="badge">21 pages</div>
+</header>
+<div class="search"><input id="q" type="search" placeholder="Search by name… (press /)" autocomplete="off"></div>
+
+<section data-group>
+<div class="grid">
+<a class="card" data-name="airbnb clone — 10/10 stays airbnb-clone/index.html" href="airbnb-clone/index.html" target="_blank" rel="noopener"><b>Airbnb Clone — 10/10 Stays</b><small>airbnb-clone/index.html</small></a>
+<a class="card" data-name="cal — scheduling infrastructure (cal.com clone 37k⭐) cal-clone/index.html" href="cal-clone/index.html" target="_blank" rel="noopener"><b>Cal — Scheduling Infrastructure (Cal.com Clone 37k⭐)</b><small>cal-clone/index.html</small></a>
+<a class="card" data-name="chatgpt clone — open webui 10/10 chatgpt-clone/index.html" href="chatgpt-clone/index.html" target="_blank" rel="noopener"><b>ChatGPT Clone — Open WebUI 10/10</b><small>chatgpt-clone/index.html</small></a>
+<a class="card" data-name="dribbble clone — shots 10/10 dribbble-clone/index.html" href="dribbble-clone/index.html" target="_blank" rel="noopener"><b>Dribbble Clone — Shots 10/10</b><small>dribbble-clone/index.html</small></a>
+<a class="card" data-name="sketch — excalidraw clone 85k⭐ excalidraw-clone/index.html" href="excalidraw-clone/index.html" target="_blank" rel="noopener"><b>SKETCH — Excalidraw Clone 85k⭐</b><small>excalidraw-clone/index.html</small></a>
+<a class="card" data-name="figma clone — design editor 10/10 figma-clone/index.html" href="figma-clone/index.html" target="_blank" rel="noopener"><b>Figma Clone — Design Editor 10/10</b><small>figma-clone/index.html</small></a>
+<a class="card" data-name="github clone — repo 10/10 github-clone/index.html" href="github-clone/index.html" target="_blank" rel="noopener"><b>GitHub Clone — Repo 10/10</b><small>github-clone/index.html</small></a>
+<a class="card" data-name="nexora — 3d scroll gsap • spylt × dezinet luxury gsap-3d-scroll/index.html" href="gsap-3d-scroll/index.html" target="_blank" rel="noopener"><b>NEXORA — 3D Scroll GSAP • Spylt × Dezinet Luxury</b><small>gsap-3d-scroll/index.html</small></a>
+<a class="card" data-name="hall of fame — أعلى مشاريع github تقييماً 10/10 hall-of-fame/index.html" href="hall-of-fame/index.html" target="_blank" rel="noopener"><b>Hall of Fame — أعلى مشاريع GitHub تقييماً 10/10</b><small>hall-of-fame/index.html</small></a>
+<a class="card" data-name="instagram clone — 10/10 instagram-clone/index.html" href="instagram-clone/index.html" target="_blank" rel="noopener"><b>Instagram Clone — 10/10</b><small>instagram-clone/index.html</small></a>
+<a class="card" data-name="linear — the product development system (perfect clone 10/10) linear-clone/index.html" href="linear-clone/index.html" target="_blank" rel="noopener"><b>Linear — The product development system (Perfect Clone 10/10)</b><small>linear-clone/index.html</small></a>
+<a class="card" data-name="flow — n8n clone 201k⭐ • workflow automation n8n-clone/index.html" href="n8n-clone/index.html" target="_blank" rel="noopener"><b>FLOW — n8n Clone 201k⭐ • Workflow Automation</b><small>n8n-clone/index.html</small></a>
+<a class="card" data-name="notion clone — block editor 10/10 notion-clone/index.html" href="notion-clone/index.html" target="_blank" rel="noopener"><b>Notion Clone — Block Editor 10/10</b><small>notion-clone/index.html</small></a>
+<a class="card" data-name="orbit — project os. linear × plane reimagined orbit/index.html" href="orbit/index.html" target="_blank" rel="noopener"><b>ORBIT — Project OS. Linear × Plane Reimagined</b><small>orbit/index.html</small></a>
+<a class="card" data-name="mh5 vault — الخزنة | 411 تراك خام spotify-clone/index.html" href="spotify-clone/index.html" target="_blank" rel="noopener"><b>MH5 VAULT — الخزنة | 411 تراك خام</b><small>spotify-clone/index.html</small></a>
+<a class="card" data-name="stripe dashboard clone — 10/10 fintech ui stripe-clone/index.html" href="stripe-clone/index.html" target="_blank" rel="noopener"><b>Stripe Dashboard Clone — 10/10 Fintech UI</b><small>stripe-clone/index.html</small></a>
+<a class="card" data-name="stripe × nexora luxury — dezinet level fintech (10/10) stripe-clone-luxury/index.html" href="stripe-clone-luxury/index.html" target="_blank" rel="noopener"><b>Stripe × NEXORA Luxury — Dezinet Level Fintech (10/10)</b><small>stripe-clone-luxury/index.html</small></a>
+<a class="card" data-name="supabase — dashboard clone 85k⭐ supabase-clone/index.html" href="supabase-clone/index.html" target="_blank" rel="noopener"><b>Supabase — Dashboard Clone 85k⭐</b><small>supabase-clone/index.html</small></a>
+<a class="card" data-name="tiktok clone — feed 10/10 tiktok-clone/index.html" href="tiktok-clone/index.html" target="_blank" rel="noopener"><b>TikTok Clone — Feed 10/10</b><small>tiktok-clone/index.html</small></a>
+<a class="card" data-name="x clone — timeline 10/10 twitter-clone/index.html" href="twitter-clone/index.html" target="_blank" rel="noopener"><b>X Clone — Timeline 10/10</b><small>twitter-clone/index.html</small></a>
+<a class="card" data-name="youtube clone — 10/10 youtube-clone/index.html" href="youtube-clone/index.html" target="_blank" rel="noopener"><b>YouTube Clone — 10/10</b><small>youtube-clone/index.html</small></a>
+</div></section>
+<div class="empty" id="none" hidden>No matches</div>
+<footer>nexora-01-eg.github.io · 21 pages</footer>
+</div>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('[data-name]')],secs=[...document.querySelectorAll('section[data-group]')],none=document.getElementById('none');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let total=0;
+ cards.forEach(c=>{const hit=!v||c.dataset.name.includes(v);c.hidden=!hit;if(hit)total++;});
+ secs.forEach(s=>{s.hidden=!s.querySelector('[data-name]:not([hidden])');});
+ none.hidden=total>0;});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});
+</script>
+</body>
+</html>
